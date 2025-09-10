@@ -38,13 +38,6 @@ export const initialSubjects: Subject[] = [
     color: 'bg-teal-500'
   },
   {
-    id: '2',
-    name: 'Organic Chemistry',
-    progress: 75,
-    syllabus: 'Nomenclature, Alkanes, Alkenes, Alkynes, Aromatic compounds, Stereochemistry, Spectroscopy (NMR, IR, Mass Spec), Reaction mechanisms.',
-    color: 'bg-purple-500'
-  },
-  {
     id: '3',
     name: 'Machine Learning',
     progress: 20,
@@ -70,17 +63,10 @@ export const initialEvents: CalendarEvent[] = [
         title: 'Quantum Physics Mid-term', 
         color: 'bg-teal-500'
     },
-    { 
-        id: 'evt2',
-        date: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 12), 
-        title: 'O-Chem Project Due', 
-        color: 'bg-purple-500'
-    },
 ];
 
 export const initialNotifications: Notification[] = [
     { id: 'not1', message: 'Quantum Physics Mid-term is in 5 days.', time: '1h ago', type: 'event', read: false },
-    { id: 'not2', message: 'O-Chem Project is due soon.', time: '3h ago', type: 'event', read: false },
     { id: 'not3', message: 'Review notes for Metaphysics.', time: '1d ago', type: 'task', read: true },
 ]
 
