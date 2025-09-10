@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { initialSubjects, initialTodos, initialEvents, type Subject, type Todo, type CalendarEvent } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import MainDashboard from '@/components/studywise/main-dashboard';
@@ -25,9 +25,13 @@ export default function Home() {
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [userName, setUserName] = useState('');
   
+  useEffect(() => {
+    setSelectedDate(new Date());
+  }, []);
+
   const handleSelectSubject = (subjectId: string) => {
     const subject = subjects.find(s => s.id === subjectId);
     if (subject) {
