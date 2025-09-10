@@ -15,9 +15,6 @@ export default function SubjectsSidebar({ subjects }: SubjectsSidebarProps) {
 
   return (
     <div className="h-full flex flex-col p-4">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold tracking-tight">Menu</h2>
-      </div>
       <div className="space-y-4">
         <div className="space-y-2">
           <h3 className="text-sm font-medium">Subjects</h3>
