@@ -15,7 +15,7 @@ export default function SubjectsSidebar({ subjects }: SubjectsSidebarProps) {
 
   return (
     <div className="h-full flex flex-col">
-       <SheetHeader className="p-4 border-b border-white/10">
+       <SheetHeader className="p-4 border-b border-white/10 text-center">
           <SheetTitle className="text-xl font-bold">Menu</SheetTitle>
         </SheetHeader>
       <div className="p-4 space-y-4">
