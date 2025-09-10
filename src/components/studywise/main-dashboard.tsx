@@ -1,15 +1,17 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ListTodo, CalendarDays } from 'lucide-react';
-import WeeklyCalendar from './weekly-calendar';
+import CalendarView from './calendar-view';
 import TodoList from './todo-list';
-import { type Todo } from '@/lib/data';
+import { type Todo, type CalendarEvent } from '@/lib/data';
 
 interface MainDashboardProps {
   todos: Todo[];
   onTodoToggle: (id: string) => void;
+  events: CalendarEvent[];
+  onDateSelect: (date: Date | undefined) => void;
 }
 
-export default function MainDashboard({ todos, onTodoToggle }: MainDashboardProps) {
+export default function MainDashboard({ todos, onTodoToggle, events, onDateSelect }: MainDashboardProps) {
   return (
     <div className="space-y-8">
       <Card className="bg-transparent border-none shadow-none">
@@ -31,7 +33,7 @@ export default function MainDashboard({ todos, onTodoToggle }: MainDashboardProp
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
-          <WeeklyCalendar />
+          <CalendarView events={events} onDateSelect={onDateSelect} />
         </CardContent>
       </Card>
     </div>

@@ -13,6 +13,14 @@ export type Todo = {
   subjectId: string;
 };
 
+export type CalendarEvent = {
+  id: string;
+  date: Date;
+  title: string;
+  color: string;
+};
+
+
 export const initialSubjects: Subject[] = [
   {
     id: '1',
@@ -50,6 +58,22 @@ export const initialTodos: Todo[] = [
   { id: 't3', task: 'Implement Linear Regression model in Python.', completed: false, subjectId: '3' },
   { id: 't4', task: 'Read chapter on Causality and Necessity.', completed: true, subjectId: '4' },
   { id: 't5', task: 'Practice SN1/SN2 reaction mechanisms.', completed: false, subjectId: '2' },
+];
+
+const today = new Date();
+export const initialEvents: CalendarEvent[] = [
+    { 
+        id: 'evt1',
+        date: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5), 
+        title: 'Quantum Physics Mid-term', 
+        color: 'bg-teal-500'
+    },
+    { 
+        id: 'evt2',
+        date: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 12), 
+        title: 'O-Chem Project Due', 
+        color: 'bg-purple-500'
+    },
 ];
 
 export const weeklySchedule = [

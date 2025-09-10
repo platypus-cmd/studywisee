@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { initialSubjects, initialTodos, type Subject, type Todo } from '@/lib/data';
+import { initialSubjects, initialTodos, initialEvents, type Subject, type Todo, type CalendarEvent } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import MainDashboard from '@/components/studywise/main-dashboard';
 import SubjectDetails from '@/components/studywise/subject-details';
@@ -11,13 +11,18 @@ import { ArchitecturalBackground } from '@/components/studywise/architectural-ba
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { PanelLeft } from 'lucide-react';
+import { AddEventDialog } from '@/components/studywise/add-event-dialog';
+
 
 export default function Home() {
   const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
   const [todos, setTodos] = useState<Todo[]>(initialTodos);
+  const [events, setEvents] = useState<CalendarEvent[]>(initialEvents);
   const [selectedSubject, setSelectedSubject] = useState<Subject>(subjects[0]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
+  const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>();
 
   const handleSelectSubject = (subjectId: string) => {
     const subject = subjects.find(s => s.id === subjectId);
@@ -32,6 +37,24 @@ export default function Home() {
         todo.id === todoId ? { ...todo, completed: !todo.completed } : todo
       )
     );
+  };
+
+  const handleDateSelect = (date: Date | undefined) => {
+    if (!date) return;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (date >= today) {
+      setSelectedDate(date);
+      setIsAddEventDialogOpen(true);
+    }
+  };
+  
+  const handleAddEvent = (event: Omit<CalendarEvent, 'id'>) => {
+    const newEvent: CalendarEvent = {
+      ...event,
+      id: `evt-${Date.now()}`
+    };
+    setEvents(prevEvents => [...prevEvents, newEvent]);
   };
 
   return (
@@ -80,7 +103,12 @@ export default function Home() {
             <StudywiseHeader />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2">
-                <MainDashboard todos={todos} onTodoToggle={handleTodoToggle} />
+                <MainDashboard 
+                  todos={todos} 
+                  onTodoToggle={handleTodoToggle} 
+                  events={events}
+                  onDateSelect={handleDateSelect}
+                />
               </div>
               <div className="hidden lg:block">
                 <SubjectDetails
@@ -99,6 +127,12 @@ export default function Home() {
         isOpen={!!generatedSchedule}
         setIsOpen={(isOpen) => !isOpen && setGeneratedSchedule(null)}
         schedule={generatedSchedule}
+      />
+      <AddEventDialog
+        isOpen={isAddEventDialogOpen}
+        setIsOpen={setIsAddEventDialogOpen}
+        date={selectedDate}
+        onAddEvent={handleAddEvent}
       />
     </div>
   );
