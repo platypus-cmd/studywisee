@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { initialSubjects, type Subject } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import SubjectDetails from '@/components/studywise/subject-details';
@@ -10,7 +11,7 @@ import { GenerateScheduleDialog } from '@/components/studywise/generate-schedule
 import { ArchitecturalBackground } from '@/components/studywise/architectural-background';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
+import { Menu, Home } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 
 export default function SubjectPage({ params }: { params: { id: string } }) {
@@ -68,7 +69,14 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
               className="w-48 bg-input border-0 focus:ring-2 focus:ring-primary"
             />
           </div>
-          <div className="w-10"></div> {/* Placeholder to balance the header */}
+          <div className="flex items-center gap-2">
+            <Link href="/" passHref>
+              <Button variant="outline" size="sm">
+                <Home className="mr-2 h-4 w-4" />
+                Dashboard
+              </Button>
+            </Link>
+          </div>
         </div>
 
         {/* App Content */}
