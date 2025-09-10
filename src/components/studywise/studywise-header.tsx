@@ -5,9 +5,15 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Bell, BookOpenCheck, User } from 'lucide-react';
 import NotificationPanel from './notification-panel';
-import { useState } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
+import type { Notification } from '@/lib/data';
 
-export default function StudywiseHeader() {
+interface StudywiseHeaderProps {
+  notifications: Notification[];
+  setNotifications: Dispatch<SetStateAction<Notification[]>>;
+}
+
+export default function StudywiseHeader({ notifications, setNotifications }: StudywiseHeaderProps) {
   return (
     <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-card/20">
       <div className="flex items-center gap-3">
@@ -22,7 +28,7 @@ export default function StudywiseHeader() {
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-80 bg-card/80 backdrop-blur-2xl border-white/10 mr-4">
-            <NotificationPanel />
+            <NotificationPanel notifications={notifications} setNotifications={setNotifications} />
           </PopoverContent>
         </Popover>
         <Avatar className="h-9 w-9">

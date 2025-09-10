@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { initialSubjects, initialTodos, initialEvents, type Subject, type Todo, type CalendarEvent } from '@/lib/data';
+import { initialSubjects, initialTodos, initialEvents, type Subject, type Todo, type CalendarEvent, type Notification, initialNotifications } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import MainDashboard from '@/components/studywise/main-dashboard';
 import StudywiseHeader from '@/components/studywise/studywise-header';
@@ -13,12 +13,14 @@ import { Menu } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 import { Input } from '@/components/ui/input';
+import { formatDistanceToNow } from 'date-fns';
 
 
 export default function Home() {
   const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
   const [todos, setTodos] = useState<Todo[]>(initialTodos);
   const [events, setEvents] = useState<CalendarEvent[]>(initialEvents);
+  const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
@@ -26,7 +28,6 @@ export default function Home() {
   const [userName, setUserName] = useState('');
   
   useEffect(() => {
-    // This effect runs only on the client, preventing the hydration mismatch.
     if (!selectedDate) {
       setSelectedDate(new Date());
     }
@@ -47,6 +48,15 @@ export default function Home() {
       completed: false,
     };
     setTodos(prevTodos => [...prevTodos, newTodo]);
+    
+    const newNotification: Notification = {
+      id: `notif-${Date.now()}`,
+      message: `New task added: "${todo.task}"`,
+      time: 'Just now',
+      type: 'task',
+      read: false,
+    };
+    setNotifications(prev => [newNotification, ...prev]);
   };
 
   const handleDateSelect = (date: Date | undefined) => {
@@ -64,6 +74,16 @@ export default function Home() {
       id: `evt-${Date.now()}`
     };
     setEvents(prevEvents => [...prevEvents, newEvent]);
+
+    const timeToEvent = formatDistanceToNow(newEvent.date, { addSuffix: true });
+    const newNotification: Notification = {
+      id: `notif-${Date.now()}`,
+      message: `New event: "${newEvent.title}" is ${timeToEvent}.`,
+      time: 'Just now',
+      type: 'event',
+      read: false,
+    };
+    setNotifications(prev => [newNotification, ...prev]);
   };
 
   const selectedDateEvents = events.filter(event => 
@@ -106,7 +126,7 @@ export default function Home() {
         {/* App Content */}
         <div className="flex flex-1 overflow-hidden">
           <div className="flex-1 flex flex-col overflow-hidden">
-            <StudywiseHeader />
+            <StudywiseHeader notifications={notifications} setNotifications={setNotifications} />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 <MainDashboard 
                   todos={todos} 

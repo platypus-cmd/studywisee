@@ -3,13 +3,16 @@
 import { BellRing, Check, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { initialNotifications, type Notification } from '@/lib/data';
+import { type Notification } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 
-export default function NotificationPanel() {
-  const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
+interface NotificationPanelProps {
+  notifications: Notification[];
+  setNotifications: Dispatch<SetStateAction<Notification[]>>;
+}
 
+export default function NotificationPanel({ notifications, setNotifications }: NotificationPanelProps) {
   const handleMarkAsRead = (id: string) => {
     setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
   };

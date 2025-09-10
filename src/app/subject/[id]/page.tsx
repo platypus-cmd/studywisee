@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { initialSubjects, type Subject } from '@/lib/data';
+import { initialSubjects, type Subject, type Notification, initialNotifications } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import SubjectDetails from '@/components/studywise/subject-details';
 import StudywiseHeader from '@/components/studywise/studywise-header';
@@ -19,6 +19,7 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [userName, setUserName] = useState('');
+  const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
 
   const [selectedSubject, setSelectedSubject] = useState<Subject | undefined>(undefined);
 
@@ -79,7 +80,7 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
         {/* App Content */}
         <div className="flex flex-1 overflow-hidden">
           <div className="flex-1 flex flex-col overflow-hidden">
-            <StudywiseHeader />
+            <StudywiseHeader notifications={notifications} setNotifications={setNotifications} />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
               <SubjectDetails
                 subject={selectedSubject}

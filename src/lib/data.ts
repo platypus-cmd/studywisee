@@ -43,10 +43,7 @@ export const initialEvents: CalendarEvent[] = [
     },
 ];
 
-export const initialNotifications: Notification[] = [
-    { id: 'not1', message: 'Quantum Physics Mid-term is in 5 days.', time: '1h ago', type: 'event', read: false },
-    { id: 'not3', message: 'Review notes for Metaphysics.', time: '1d ago', type: 'task', read: true },
-]
+export const initialNotifications: Notification[] = [];
 
 export const weeklySchedule = [
     { day: 'Mon', events: [{ time: '10am', title: 'Quantum Lecture', color: 'bg-teal-500' }, { time: '2pm', title: 'Study: O-Chem', color: 'bg-purple-500'}] },
