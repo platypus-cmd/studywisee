@@ -12,6 +12,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { Button } from '@/components/ui/button';
 import { PanelLeft } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
+import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
+  const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   
   const handleSelectSubject = (subjectId: string) => {
@@ -37,6 +39,15 @@ export default function Home() {
         todo.id === todoId ? { ...todo, completed: !todo.completed } : todo
       )
     );
+  };
+  
+  const handleAddTodo = (todo: Omit<Todo, 'id' | 'completed'>) => {
+    const newTodo: Todo = {
+      ...todo,
+      id: `todo-${Date.now()}`,
+      completed: false,
+    };
+    setTodos(prevTodos => [...prevTodos, newTodo]);
   };
 
   const handleDateSelect = (date: Date | undefined) => {
@@ -108,7 +119,8 @@ export default function Home() {
               <div className="lg:col-span-2">
                 <MainDashboard 
                   todos={todos} 
-                  onTodoToggle={handleTodoToggle} 
+                  onTodoToggle={handleTodoToggle}
+                  onAddTodoClick={() => setIsAddTodoDialogOpen(true)}
                   events={events}
                   onDateSelect={handleDateSelect}
                   selectedDate={selectedDate}
@@ -139,6 +151,12 @@ export default function Home() {
         setIsOpen={setIsAddEventDialogOpen}
         date={selectedDate}
         onAddEvent={handleAddEvent}
+      />
+      <AddTodoDialog
+        isOpen={isAddTodoDialogOpen}
+        setIsOpen={setIsAddTodoDialogOpen}
+        subjects={subjects}
+        onAddTodo={handleAddTodo}
       />
     </div>
   );

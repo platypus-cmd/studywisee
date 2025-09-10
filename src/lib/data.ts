@@ -52,13 +52,7 @@ export const initialSubjects: Subject[] = [
   },
 ];
 
-export const initialTodos: Todo[] = [
-  { id: 't1', task: 'Review lecture notes on wave-particle duality.', completed: true, subjectId: '1' },
-  { id: 't2', task: 'Complete problem set for Chapter 3: Alkenes.', completed: false, subjectId: '2' },
-  { id: 't3', task: 'Implement Linear Regression model in Python.', completed: false, subjectId: '3' },
-  { id: 't4', task: 'Read chapter on Causality and Necessity.', completed: true, subjectId: '4' },
-  { id: 't5', task: 'Practice SN1/SN2 reaction mechanisms.', completed: false, subjectId: '2' },
-];
+export const initialTodos: Todo[] = [];
 
 const today = new Date();
 export const initialEvents: CalendarEvent[] = [
