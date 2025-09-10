@@ -21,8 +21,8 @@ interface MainDashboardProps {
 
 export default function MainDashboard({ todos, onTodoToggle, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick }: MainDashboardProps) {
   return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="space-y-8">
         <Card className="bg-transparent border-none shadow-none">
           <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
             <CardTitle className="flex items-center gap-3 text-2xl font-bold">
@@ -37,6 +37,8 @@ export default function MainDashboard({ todos, onTodoToggle, onAddTodoClick, eve
             <TodoList todos={todos} onTodoToggle={onTodoToggle} />
           </CardContent>
         </Card>
+      </div>
+      <div className="space-y-8">
         <Card className="bg-transparent border-none shadow-none">
           <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
             <CardTitle className="flex items-center gap-3 text-2xl font-bold">
@@ -51,8 +53,8 @@ export default function MainDashboard({ todos, onTodoToggle, onAddTodoClick, eve
             <CalendarView events={events} onDateSelect={onDateSelect} selectedDate={selectedDate} />
           </CardContent>
         </Card>
+        <EventsView date={selectedDate} events={selectedDateEvents} />
       </div>
-      <EventsView date={selectedDate} events={selectedDateEvents} />
     </div>
   );
 }
