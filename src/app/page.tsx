@@ -29,8 +29,11 @@ export default function Home() {
   const [userName, setUserName] = useState('');
   
   useEffect(() => {
-    setSelectedDate(new Date());
-  }, []);
+    // This effect runs only on the client, preventing the hydration mismatch.
+    if (!selectedDate) {
+      setSelectedDate(new Date());
+    }
+  }, [selectedDate]);
 
   const handleSelectSubject = (subjectId: string) => {
     const subject = subjects.find(s => s.id === subjectId);
@@ -159,7 +162,6 @@ export default function Home() {
       <AddTodoDialog
         isOpen={isAddTodoDialogOpen}
         setIsOpen={setIsAddTodoDialogOpen}
-        subjects={subjects}
         onAddTodo={handleAddTodo}
       />
     </div>
