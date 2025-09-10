@@ -10,7 +10,7 @@ import { GenerateScheduleDialog } from '@/components/studywise/generate-schedule
 import { ArchitecturalBackground } from '@/components/studywise/architectural-background';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { PanelLeft, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 import { Input } from '@/components/ui/input';
@@ -92,7 +92,7 @@ export default function Home() {
               </SheetTrigger>
               <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r border-white/10 h-[calc(90vh-1px)] top-[calc(5vh+1px)] rounded-l-xl">
                 <SheetHeader>
-                  <SheetTitle className="sr-only">Subjects</SheetTitle>
+                  <SheetTitle className="sr-only">Menu</SheetTitle>
                 </SheetHeader>
                 <SubjectsSidebar
                   subjects={subjects}
