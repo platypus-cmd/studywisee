@@ -1,3 +1,5 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ListTodo, CalendarDays, PlusCircle } from 'lucide-react';
 import CalendarView from './calendar-view';
@@ -20,34 +22,36 @@ interface MainDashboardProps {
 export default function MainDashboard({ todos, onTodoToggle, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick }: MainDashboardProps) {
   return (
     <div className="space-y-8">
-      <Card className="bg-transparent border-none shadow-none">
-        <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
-          <CardTitle className="flex items-center gap-3 text-2xl font-bold">
-            <ListTodo className="text-primary" />
-            Daily To-Do List
-          </CardTitle>
-          <Button variant="ghost" size="icon" onClick={onAddTodoClick} className="text-muted-foreground hover:text-primary">
-            <PlusCircle className="h-6 w-6" />
-          </Button>
-        </CardHeader>
-        <CardContent className="p-0">
-          <TodoList todos={todos} onTodoToggle={onTodoToggle} />
-        </CardContent>
-      </Card>
-      <Card className="bg-transparent border-none shadow-none">
-        <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
-          <CardTitle className="flex items-center gap-3 text-2xl font-bold">
-            <CalendarDays className="text-primary" />
-            Calendar
-          </CardTitle>
-           <Button variant="ghost" size="icon" onClick={onAddEventClick} className="text-muted-foreground hover:text-primary">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <Card className="bg-transparent border-none shadow-none">
+          <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
+            <CardTitle className="flex items-center gap-3 text-2xl font-bold">
+              <ListTodo className="text-primary" />
+              Daily To-Do List
+            </CardTitle>
+            <Button variant="ghost" size="icon" onClick={onAddTodoClick} className="text-muted-foreground hover:text-primary">
               <PlusCircle className="h-6 w-6" />
             </Button>
-        </CardHeader>
-        <CardContent className="p-0">
-          <CalendarView events={events} onDateSelect={onDateSelect} selectedDate={selectedDate} />
-        </CardContent>
-      </Card>
+          </CardHeader>
+          <CardContent className="p-0">
+            <TodoList todos={todos} onTodoToggle={onTodoToggle} />
+          </CardContent>
+        </Card>
+        <Card className="bg-transparent border-none shadow-none">
+          <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
+            <CardTitle className="flex items-center gap-3 text-2xl font-bold">
+              <CalendarDays className="text-primary" />
+              Calendar
+            </CardTitle>
+            <Button variant="ghost" size="icon" onClick={onAddEventClick} className="text-muted-foreground hover:text-primary">
+                <PlusCircle className="h-6 w-6" />
+              </Button>
+          </CardHeader>
+          <CardContent className="p-0">
+            <CalendarView events={events} onDateSelect={onDateSelect} selectedDate={selectedDate} />
+          </CardContent>
+        </Card>
+      </div>
       <EventsView date={selectedDate} events={selectedDateEvents} />
     </div>
   );
