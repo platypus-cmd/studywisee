@@ -3,7 +3,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Bell, BookOpenCheck } from 'lucide-react';
+import { Bell, BookOpenCheck, User } from 'lucide-react';
 import NotificationPanel from './notification-panel';
 import { useState } from 'react';
 
@@ -26,8 +26,9 @@ export default function StudywiseHeader() {
           </PopoverContent>
         </Popover>
         <Avatar className="h-9 w-9">
-            <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User avatar" />
-            <AvatarFallback>U</AvatarFallback>
+            <AvatarFallback>
+              <User className="h-5 w-5" />
+            </AvatarFallback>
         </Avatar>
       </div>
     </header>
