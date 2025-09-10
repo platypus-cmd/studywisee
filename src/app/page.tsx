@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { PanelLeft } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
+import { Input } from '@/components/ui/input';
 
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+  const [userName, setUserName] = useState('');
   
   const handleSelectSubject = (subjectId: string) => {
     const subject = subjects.find(s => s.id === subjectId);
@@ -81,6 +83,16 @@ export default function Home() {
             <div className="w-3 h-3 rounded-full bg-red-500"></div>
             <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
             <div className="w-3 h-3 rounded-full bg-green-500"></div>
+          </div>
+          <div className="hidden sm:flex flex-1 items-center justify-center gap-2">
+            <span className="text-lg font-medium text-foreground">Welcome!</span>
+            <Input
+              type="text"
+              placeholder="Enter your name"
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
+              className="w-48 bg-input border-0 focus:ring-2 focus:ring-primary"
+            />
           </div>
           <div className="md:hidden">
             <Sheet>
