@@ -20,6 +20,14 @@ export type CalendarEvent = {
   color: string;
 };
 
+export type Notification = {
+    id: string;
+    message: string;
+    time: string;
+    type: 'event' | 'task';
+    read: boolean;
+}
+
 
 export const initialSubjects: Subject[] = [
   {
@@ -69,6 +77,12 @@ export const initialEvents: CalendarEvent[] = [
         color: 'bg-purple-500'
     },
 ];
+
+export const initialNotifications: Notification[] = [
+    { id: 'not1', message: 'Quantum Physics Mid-term is in 5 days.', time: '1h ago', type: 'event', read: false },
+    { id: 'not2', message: 'O-Chem Project is due soon.', time: '3h ago', type: 'event', read: false },
+    { id: 'not3', message: 'Review notes for Metaphysics.', time: '1d ago', type: 'task', read: true },
+]
 
 export const weeklySchedule = [
     { day: 'Mon', events: [{ time: '10am', title: 'Quantum Lecture', color: 'bg-teal-500' }, { time: '2pm', title: 'Study: O-Chem', color: 'bg-purple-500'}] },

@@ -1,6 +1,8 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Bell, BookOpenCheck } from 'lucide-react';
+import NotificationPanel from './notification-panel';
 
 export default function StudywiseHeader() {
   return (
@@ -10,9 +12,16 @@ export default function StudywiseHeader() {
         <h1 className="text-xl font-bold text-foreground">StudyWise</h1>
       </div>
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground hover:bg-white/10 rounded-full">
-            <Bell className="h-5 w-5" />
-        </Button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground hover:bg-white/10 rounded-full">
+              <Bell className="h-5 w-5" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-80 bg-card/80 backdrop-blur-2xl border-white/10 mr-4">
+            <NotificationPanel />
+          </PopoverContent>
+        </Popover>
         <Avatar className="h-9 w-9">
             <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User avatar" />
             <AvatarFallback>U</AvatarFallback>
