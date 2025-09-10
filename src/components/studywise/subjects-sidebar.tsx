@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { type Subject } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import { SheetClose } from '@/components/ui/sheet';
+import { SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 
 interface SubjectsSidebarProps {
   subjects: Subject[];
@@ -14,10 +14,12 @@ export default function SubjectsSidebar({ subjects }: SubjectsSidebarProps) {
   const pathname = usePathname();
 
   return (
-    <div className="h-full flex flex-col p-4">
-      <div className="space-y-4">
+    <div className="h-full flex flex-col">
+       <SheetHeader className="p-4 border-b border-white/10">
+          <SheetTitle className="text-xl font-bold">Menu</SheetTitle>
+        </SheetHeader>
+      <div className="p-4 space-y-4">
         <div className="space-y-2">
-          <h3 className="text-lg font-medium p-2">Menu</h3>
           <nav className="flex flex-col gap-1">
             {subjects.map((subject) => (
               <SheetClose asChild key={subject.id}>
