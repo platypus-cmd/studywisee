@@ -8,7 +8,7 @@ import SubjectDetails from '@/components/studywise/subject-details';
 import StudywiseHeader from '@/components/studywise/studywise-header';
 import { GenerateScheduleDialog } from '@/components/studywise/generate-schedule-dialog';
 import { ArchitecturalBackground } from '@/components/studywise/architectural-background';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { PanelLeft } from 'lucide-react';
 
@@ -53,6 +53,9 @@ export default function Home() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r border-white/10">
+                <SheetHeader>
+                  <SheetTitle className="sr-only">Subjects Sidebar</SheetTitle>
+                </SheetHeader>
                 <SubjectsSidebar
                   subjects={subjects}
                   selectedSubjectId={selectedSubject.id}
