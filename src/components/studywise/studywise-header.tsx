@@ -1,15 +1,32 @@
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Bell, BookOpenCheck } from 'lucide-react';
 import NotificationPanel from './notification-panel';
+import { useState } from 'react';
 
 export default function StudywiseHeader() {
+  const [userName, setUserName] = useState('');
+  const [isEditing, setIsEditing] = useState(false);
+
   return (
     <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-card/20">
       <div className="flex items-center gap-3">
         <BookOpenCheck className="w-7 h-7 text-primary" />
         <h1 className="text-xl font-bold text-foreground">StudyWise</h1>
+      </div>
+      <div className="flex-1 flex items-center justify-center gap-2">
+        <span className="text-lg font-medium text-foreground">Welcome!</span>
+        <Input
+          type="text"
+          placeholder="Enter your name"
+          value={userName}
+          onChange={(e) => setUserName(e.target.value)}
+          className="w-48 bg-input border-0 focus:ring-2 focus:ring-primary"
+        />
       </div>
       <div className="flex items-center gap-4">
         <Popover>
