@@ -29,29 +29,7 @@ export type Notification = {
 }
 
 
-export const initialSubjects: Subject[] = [
-  {
-    id: '1',
-    name: 'Quantum Physics',
-    progress: 45,
-    syllabus: 'Wave-particle duality, Quantum states and superposition, Schrödinger equation, Quantum tunneling, Heisenberg Uncertainty Principle, Quantum entanglement.',
-    color: 'bg-teal-500'
-  },
-  {
-    id: '3',
-    name: 'Machine Learning',
-    progress: 20,
-    syllabus: 'Linear Regression, Logistic Regression, Decision Trees & Random Forests, Support Vector Machines, Neural Networks & Deep Learning, Clustering.',
-    color: 'bg-orange-500'
-  },
-  {
-    id: '4',
-    name: 'Metaphysics',
-    progress: 90,
-    syllabus: 'Ontology, Identity and Change, Space and Time, Causality and Necessity, Mind and Matter, Free Will.',
-    color: 'bg-blue-500'
-  },
-];
+export const initialSubjects: Subject[] = [];
 
 export const initialTodos: Todo[] = [];
 
