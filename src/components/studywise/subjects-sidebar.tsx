@@ -17,7 +17,7 @@ export default function SubjectsSidebar({ subjects }: SubjectsSidebarProps) {
     <div className="h-full flex flex-col p-4">
       <div className="space-y-4">
         <div className="space-y-2">
-          <h3 className="text-sm font-medium">Subjects</h3>
+          <h3 className="text-lg font-medium p-2">Menu</h3>
           <nav className="flex flex-col gap-1">
             {subjects.map((subject) => (
               <SheetClose asChild key={subject.id}>
