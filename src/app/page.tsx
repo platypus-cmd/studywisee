@@ -90,7 +90,7 @@ export default function Home() {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r border-white/10">
+              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r border-white/10 h-[calc(90vh-1px)] top-[calc(5vh+1px)] rounded-l-xl">
                 <SheetHeader>
                   <SheetTitle className="sr-only">Subjects</SheetTitle>
                 </SheetHeader>
