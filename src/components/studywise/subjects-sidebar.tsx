@@ -1,21 +1,18 @@
 'use client';
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { type Subject } from '@/lib/data';
+import { cn } from '@/lib/utils';
+import { SheetClose } from '@/components/ui/sheet';
 
 interface SubjectsSidebarProps {
   subjects: Subject[];
-  selectedSubjectId: string;
-  onSelectSubject: (id: string) => void;
 }
 
-export default function SubjectsSidebar({ subjects, selectedSubjectId, onSelectSubject }: SubjectsSidebarProps) {
+export default function SubjectsSidebar({ subjects }: SubjectsSidebarProps) {
+  const pathname = usePathname();
+
   return (
     <div className="h-full flex flex-col p-4">
       <div className="flex items-center justify-between mb-6">
@@ -24,18 +21,23 @@ export default function SubjectsSidebar({ subjects, selectedSubjectId, onSelectS
       <div className="space-y-4">
         <div className="space-y-2">
           <h3 className="text-sm font-medium">Subjects</h3>
-          <Select onValueChange={onSelectSubject} value={selectedSubjectId}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select a subject" />
-            </SelectTrigger>
-            <SelectContent>
-              {subjects.map((subject) => (
-                <SelectItem key={subject.id} value={subject.id}>
+          <nav className="flex flex-col gap-1">
+            {subjects.map((subject) => (
+              <SheetClose asChild key={subject.id}>
+                <Link
+                  href={`/subject/${subject.id}`}
+                  className={cn(
+                    'px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                    pathname === `/subject/${subject.id}`
+                      ? 'bg-primary text-primary-foreground'
+                      : 'hover:bg-accent hover:text-accent-foreground'
+                  )}
+                >
                   {subject.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+                </Link>
+              </SheetClose>
+            ))}
+          </nav>
         </div>
       </div>
     </div>

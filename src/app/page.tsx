@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { initialSubjects, initialTodos, initialEvents, type Subject, type Todo, type CalendarEvent } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import MainDashboard from '@/components/studywise/main-dashboard';
-import SubjectDetails from '@/components/studywise/subject-details';
 import StudywiseHeader from '@/components/studywise/studywise-header';
 import { GenerateScheduleDialog } from '@/components/studywise/generate-schedule-dialog';
 import { ArchitecturalBackground } from '@/components/studywise/architectural-background';
@@ -20,8 +19,6 @@ export default function Home() {
   const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
   const [todos, setTodos] = useState<Todo[]>(initialTodos);
   const [events, setEvents] = useState<CalendarEvent[]>(initialEvents);
-  const [selectedSubject, setSelectedSubject] = useState<Subject>(subjects[0]);
-  const [isGenerating, setIsGenerating] = useState(false);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
@@ -34,13 +31,6 @@ export default function Home() {
       setSelectedDate(new Date());
     }
   }, [selectedDate]);
-
-  const handleSelectSubject = (subjectId: string) => {
-    const subject = subjects.find(s => s.id === subjectId);
-    if (subject) {
-      setSelectedSubject(subject);
-    }
-  };
 
   const handleTodoToggle = (todoId: string) => {
     setTodos(prevTodos =>
@@ -99,8 +89,6 @@ export default function Home() {
                 </SheetHeader>
                 <SubjectsSidebar
                   subjects={subjects}
-                  selectedSubjectId={selectedSubject.id}
-                  onSelectSubject={handleSelectSubject}
                 />
               </SheetContent>
             </Sheet>
@@ -122,8 +110,7 @@ export default function Home() {
         <div className="flex flex-1 overflow-hidden">
           <div className="flex-1 flex flex-col overflow-hidden">
             <StudywiseHeader />
-            <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2">
+            <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 <MainDashboard 
                   todos={todos} 
                   onTodoToggle={handleTodoToggle}
@@ -134,16 +121,6 @@ export default function Home() {
                   selectedDateEvents={selectedDateEvents}
                   onAddEventClick={openAddEventDialog}
                 />
-              </div>
-              <div className="hidden lg:block">
-                <SubjectDetails
-                  subject={selectedSubject}
-                  subjects={subjects}
-                  setIsGenerating={setIsGenerating}
-                  setGeneratedSchedule={setGeneratedSchedule}
-                  isGenerating={isGenerating}
-                />
-              </div>
             </main>
           </div>
         </div>
