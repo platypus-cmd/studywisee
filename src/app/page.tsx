@@ -22,8 +22,8 @@ export default function Home() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>();
-
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+  
   const handleSelectSubject = (subjectId: string) => {
     const subject = subjects.find(s => s.id === subjectId);
     if (subject) {
@@ -40,15 +40,14 @@ export default function Home() {
   };
 
   const handleDateSelect = (date: Date | undefined) => {
-    if (!date) return;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    if (date >= today) {
-      setSelectedDate(date);
-      setIsAddEventDialogOpen(true);
-    }
+    setSelectedDate(date);
   };
   
+  const openAddEventDialog = () => {
+    if(selectedDate && selectedDate < new Date(new Date().setDate(new Date().getDate() - 1))) return;
+    setIsAddEventDialogOpen(true);
+  }
+
   const handleAddEvent = (event: Omit<CalendarEvent, 'id'>) => {
     const newEvent: CalendarEvent = {
       ...event,
@@ -56,6 +55,10 @@ export default function Home() {
     };
     setEvents(prevEvents => [...prevEvents, newEvent]);
   };
+
+  const selectedDateEvents = events.filter(event => 
+    selectedDate && event.date.toDateString() === selectedDate.toDateString()
+  );
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col items-center justify-center p-4 relative overflow-hidden">
@@ -108,6 +111,9 @@ export default function Home() {
                   onTodoToggle={handleTodoToggle} 
                   events={events}
                   onDateSelect={handleDateSelect}
+                  selectedDate={selectedDate}
+                  selectedDateEvents={selectedDateEvents}
+                  onAddEventClick={openAddEventDialog}
                 />
               </div>
               <div className="hidden lg:block">

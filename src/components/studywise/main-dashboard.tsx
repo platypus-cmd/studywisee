@@ -1,17 +1,22 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ListTodo, CalendarDays } from 'lucide-react';
+import { ListTodo, CalendarDays, PlusCircle } from 'lucide-react';
 import CalendarView from './calendar-view';
 import TodoList from './todo-list';
 import { type Todo, type CalendarEvent } from '@/lib/data';
+import EventsView from './events-view';
+import { Button } from '../ui/button';
 
 interface MainDashboardProps {
   todos: Todo[];
   onTodoToggle: (id: string) => void;
   events: CalendarEvent[];
   onDateSelect: (date: Date | undefined) => void;
+  selectedDate: Date | undefined;
+  selectedDateEvents: CalendarEvent[];
+  onAddEventClick: () => void;
 }
 
-export default function MainDashboard({ todos, onTodoToggle, events, onDateSelect }: MainDashboardProps) {
+export default function MainDashboard({ todos, onTodoToggle, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick }: MainDashboardProps) {
   return (
     <div className="space-y-8">
       <Card className="bg-transparent border-none shadow-none">
@@ -31,11 +36,15 @@ export default function MainDashboard({ todos, onTodoToggle, events, onDateSelec
             <CalendarDays className="text-primary" />
             Calendar
           </CardTitle>
+           <Button variant="ghost" size="icon" onClick={onAddEventClick} className="text-muted-foreground hover:text-primary">
+              <PlusCircle className="h-6 w-6" />
+            </Button>
         </CardHeader>
         <CardContent className="p-0">
-          <CalendarView events={events} onDateSelect={onDateSelect} />
+          <CalendarView events={events} onDateSelect={onDateSelect} selectedDate={selectedDate} />
         </CardContent>
       </Card>
+      <EventsView date={selectedDate} events={selectedDateEvents} />
     </div>
   );
 }

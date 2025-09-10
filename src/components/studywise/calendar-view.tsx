@@ -2,16 +2,16 @@
 
 import { Calendar } from '@/components/ui/calendar';
 import { Card } from '@/components/ui/card';
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { type CalendarEvent } from '@/lib/data';
 
 interface CalendarViewProps {
   events: CalendarEvent[];
   onDateSelect: (date: Date | undefined) => void;
+  selectedDate: Date | undefined;
 }
 
-export default function CalendarView({ events, onDateSelect }: CalendarViewProps) {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+export default function CalendarView({ events, onDateSelect, selectedDate }: CalendarViewProps) {
 
   const eventsByDate = useMemo(() => {
     const map = new Map<string, CalendarEvent[]>();
@@ -29,9 +29,8 @@ export default function CalendarView({ events, onDateSelect }: CalendarViewProps
     <Card className="bg-card/50 border-white/10 p-0 md:p-4 flex justify-center">
       <Calendar
         mode="single"
-        selected={date}
+        selected={selectedDate}
         onSelect={(day) => {
-            setDate(day);
             onDateSelect(day);
         }}
         className="rounded-md"
