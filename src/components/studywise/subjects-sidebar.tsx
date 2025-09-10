@@ -1,7 +1,6 @@
 'use client';
 
 import { type Subject } from '@/lib/data';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface SubjectsSidebarProps {
   subjects: Subject[];
@@ -15,21 +14,7 @@ export default function SubjectsSidebar({ subjects, selectedSubjectId, onSelectS
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-semibold tracking-tight">Menu</h2>
       </div>
-      <Select onValueChange={onSelectSubject} value={selectedSubjectId}>
-        <SelectTrigger className="w-full bg-input">
-          <SelectValue placeholder="Select a subject" />
-        </SelectTrigger>
-        <SelectContent>
-          {subjects.map((subject) => (
-            <SelectItem key={subject.id} value={subject.id}>
-              {subject.name}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <div className="mt-auto">
-        {/* Placeholder for settings or profile */}
-      </div>
+      {/* Menu content is now empty */}
     </div>
   );
 }
