@@ -1,3 +1,102 @@
+'use client';
+
+import { useState } from 'react';
+import { initialSubjects, initialTodos, type Subject, type Todo } from '@/lib/data';
+import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
+import MainDashboard from '@/components/studywise/main-dashboard';
+import SubjectDetails from '@/components/studywise/subject-details';
+import StudywiseHeader from '@/components/studywise/studywise-header';
+import { GenerateScheduleDialog } from '@/components/studywise/generate-schedule-dialog';
+import { ArchitecturalBackground } from '@/components/studywise/architectural-background';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+import { PanelLeft } from 'lucide-react';
+
 export default function Home() {
-  return <></>;
+  const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
+  const [todos, setTodos] = useState<Todo[]>(initialTodos);
+  const [selectedSubject, setSelectedSubject] = useState<Subject>(subjects[0]);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
+
+  const handleSelectSubject = (subjectId: string) => {
+    const subject = subjects.find(s => s.id === subjectId);
+    if (subject) {
+      setSelectedSubject(subject);
+    }
+  };
+
+  const handleTodoToggle = (todoId: string) => {
+    setTodos(prevTodos =>
+      prevTodos.map(todo =>
+        todo.id === todoId ? { ...todo, completed: !todo.completed } : todo
+      )
+    );
+  };
+
+  return (
+    <div className="min-h-screen w-full bg-background flex flex-col items-center justify-center p-4 relative overflow-hidden">
+      <ArchitecturalBackground />
+      <div className="w-full max-w-screen-2xl h-full md:h-[90vh] md:min-h-[700px] z-10 bg-card/50 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl shadow-primary/10 flex flex-col">
+        {/* Browser Chrome */}
+        <div className="flex-shrink-0 px-4 py-3 border-b border-white/10 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-3 h-3 rounded-full bg-red-500"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+          </div>
+          <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <PanelLeft className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r border-white/10">
+                <SubjectsSidebar
+                  subjects={subjects}
+                  selectedSubjectId={selectedSubject.id}
+                  onSelectSubject={handleSelectSubject}
+                />
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+
+        {/* App Content */}
+        <div className="flex flex-1 overflow-hidden">
+          <aside className="hidden md:block w-64 xl:w-72 flex-shrink-0 border-r border-white/10 overflow-y-auto">
+            <SubjectsSidebar
+              subjects={subjects}
+              selectedSubjectId={selectedSubject.id}
+              onSelectSubject={handleSelectSubject}
+            />
+          </aside>
+
+          <div className="flex-1 flex flex-col overflow-hidden">
+            <StudywiseHeader />
+            <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <div className="lg:col-span-2">
+                <MainDashboard todos={todos} onTodoToggle={handleTodoToggle} />
+              </div>
+              <div className="hidden lg:block">
+                <SubjectDetails
+                  subject={selectedSubject}
+                  subjects={subjects}
+                  setIsGenerating={setIsGenerating}
+                  setGeneratedSchedule={setGeneratedSchedule}
+                  isGenerating={isGenerating}
+                />
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <GenerateScheduleDialog
+        isOpen={!!generatedSchedule}
+        setIsOpen={(isOpen) => !isOpen && setGeneratedSchedule(null)}
+        schedule={generatedSchedule}
+      />
+    </div>
+  );
 }

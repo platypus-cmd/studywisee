@@ -1,0 +1,63 @@
+export type Subject = {
+  id: string;
+  name: string;
+  progress: number;
+  syllabus: string;
+  color: string;
+};
+
+export type Todo = {
+  id: string;
+  task: string;
+  completed: boolean;
+  subjectId: string;
+};
+
+export const initialSubjects: Subject[] = [
+  {
+    id: '1',
+    name: 'Quantum Physics',
+    progress: 45,
+    syllabus: 'Wave-particle duality, Quantum states and superposition, Schrödinger equation, Quantum tunneling, Heisenberg Uncertainty Principle, Quantum entanglement.',
+    color: 'bg-teal-500'
+  },
+  {
+    id: '2',
+    name: 'Organic Chemistry',
+    progress: 75,
+    syllabus: 'Nomenclature, Alkanes, Alkenes, Alkynes, Aromatic compounds, Stereochemistry, Spectroscopy (NMR, IR, Mass Spec), Reaction mechanisms.',
+    color: 'bg-purple-500'
+  },
+  {
+    id: '3',
+    name: 'Machine Learning',
+    progress: 20,
+    syllabus: 'Linear Regression, Logistic Regression, Decision Trees & Random Forests, Support Vector Machines, Neural Networks & Deep Learning, Clustering.',
+    color: 'bg-orange-500'
+  },
+  {
+    id: '4',
+    name: 'Metaphysics',
+    progress: 90,
+    syllabus: 'Ontology, Identity and Change, Space and Time, Causality and Necessity, Mind and Matter, Free Will.',
+    color: 'bg-blue-500'
+  },
+];
+
+export const initialTodos: Todo[] = [
+  { id: 't1', task: 'Review lecture notes on wave-particle duality.', completed: true, subjectId: '1' },
+  { id: 't2', task: 'Complete problem set for Chapter 3: Alkenes.', completed: false, subjectId: '2' },
+  { id: 't3', task: 'Implement Linear Regression model in Python.', completed: false, subjectId: '3' },
+  { id: 't4', task: 'Read chapter on Causality and Necessity.', completed: true, subjectId: '4' },
+  { id: 't5', task: 'Practice SN1/SN2 reaction mechanisms.', completed: false, subjectId: '2' },
+];
+
+export const weeklySchedule = [
+    { day: 'Mon', events: [{ time: '10am', title: 'Quantum Lecture', color: 'bg-teal-500' }, { time: '2pm', title: 'Study: O-Chem', color: 'bg-purple-500'}] },
+    { day: 'Tue', events: [{ time: '11am', title: 'ML Office Hours', color: 'bg-orange-500' }] },
+    { day: 'Wed', events: [{ time: '9am', title: 'Quantum Lab', color: 'bg-teal-500' }, { time: '4pm', title: 'Read: Metaphysics', color: 'bg-blue-500'}] },
+    { day: 'Thu', events: [{ time: '1pm', title: 'O-Chem Review', color: 'bg-purple-500' }] },
+    { day: 'Fri', events: [{ time: '10am', title: 'Quantum Lecture', color: 'bg-teal-500' }, { time: '3pm', title: 'ML Project Work', color: 'bg-orange-500' }] },
+    { day: 'Sat', events: [] },
+    { day: 'Sun', events: [] },
+];
