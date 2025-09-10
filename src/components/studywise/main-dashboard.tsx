@@ -27,7 +27,7 @@ export default function MainDashboard({ todos, onTodoToggle }: MainDashboardProp
         <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
           <CardTitle className="flex items-center gap-3 text-2xl font-bold">
             <CalendarDays className="text-primary" />
-            Weekly Calendar
+            Calendar
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
