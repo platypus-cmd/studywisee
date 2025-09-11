@@ -6,20 +6,22 @@ import { type Subject } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu, PlusCircle } from 'lucide-react';
+import { Menu, PlusCircle, MoreVertical, Trash2 } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion"
+} from "@/components/ui/accordion";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 interface SubjectsSidebarProps {
   subjects: Subject[];
   onAddSubjectClick: () => void;
+  onDeleteSubject: (id: string) => void;
 }
 
-export default function SubjectsSidebar({ subjects, onAddSubjectClick }: SubjectsSidebarProps) {
+export default function SubjectsSidebar({ subjects, onAddSubjectClick, onDeleteSubject }: SubjectsSidebarProps) {
   const pathname = usePathname();
 
   return (
@@ -40,19 +42,37 @@ export default function SubjectsSidebar({ subjects, onAddSubjectClick }: Subject
               <div className="space-y-2 pt-2">
                 <nav className="flex flex-col gap-1">
                   {subjects.map((subject) => (
-                    <SheetClose asChild key={subject.id}>
-                      <Link
-                        href={`/subject/${subject.id}`}
-                        className={cn(
-                          'px-3 py-2 rounded-md text-sm font-medium transition-colors',
-                          pathname === `/subject/${subject.id}`
-                            ? 'bg-primary text-primary-foreground'
-                            : 'hover:bg-accent hover:text-accent-foreground'
-                        )}
-                      >
-                        {subject.name}
-                      </Link>
-                    </SheetClose>
+                    <div key={subject.id} className="flex items-center justify-between group">
+                      <SheetClose asChild>
+                        <Link
+                          href={`/subject/${subject.id}`}
+                          className={cn(
+                            'flex-1 px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                            pathname === `/subject/${subject.id}`
+                              ? 'bg-primary text-primary-foreground'
+                              : 'hover:bg-accent hover:text-accent-foreground'
+                          )}
+                        >
+                          {subject.name}
+                        </Link>
+                      </SheetClose>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 opacity-0 group-hover:opacity-100">
+                            <MoreVertical className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem
+                            className="text-red-500"
+                            onClick={() => onDeleteSubject(subject.id)}
+                          >
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            Delete
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
                   ))}
                 </nav>
                 <Button variant="ghost" className="w-full justify-start gap-2 text-muted-foreground" onClick={onAddSubjectClick}>

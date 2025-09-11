@@ -115,6 +115,11 @@ export default function Home() {
     setNotifications(prev => [newNotification, ...prev]);
   };
 
+  const handleDeleteSubject = (subjectId: string) => {
+    setSubjects(prevSubjects => prevSubjects.filter(s => s.id !== subjectId));
+    setTodos(prevTodos => prevTodos.filter(t => t.subjectId !== subjectId));
+  };
+
   const selectedDateEvents = events.filter(event => 
     selectedDate && event.date.toDateString() === selectedDate.toDateString()
   );
@@ -136,6 +141,7 @@ export default function Home() {
                 <SubjectsSidebar
                   subjects={subjects}
                   onAddSubjectClick={() => setIsAddSubjectDialogOpen(true)}
+                  onDeleteSubject={handleDeleteSubject}
                 />
               </SheetContent>
             </Sheet>

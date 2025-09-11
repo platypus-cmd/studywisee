@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { initialSubjects, type Subject, type Notification, initialNotifications } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
@@ -23,6 +23,7 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
   const [userName, setUserName] = useState('');
   const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
   const [isAddSubjectDialogOpen, setIsAddSubjectDialogOpen] = useState(false);
+  const router = useRouter();
 
   const [selectedSubject, setSelectedSubject] = useState<Subject | undefined>(undefined);
 
@@ -39,6 +40,13 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
       color: subjectColors[subjects.length % subjectColors.length],
     };
     setSubjects(prevSubjects => [...prevSubjects, newSubject]);
+  };
+
+  const handleDeleteSubject = (subjectId: string) => {
+    setSubjects(prevSubjects => prevSubjects.filter(s => s.id !== subjectId));
+    if (params.id === subjectId) {
+      router.push('/');
+    }
   };
   
   const handleProgressChange = (subjectId: string, newProgress: number) => {
@@ -83,6 +91,7 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
                 <SubjectsSidebar
                   subjects={subjects}
                   onAddSubjectClick={() => setIsAddSubjectDialogOpen(true)}
+                  onDeleteSubject={handleDeleteSubject}
                 />
               </SheetContent>
             </Sheet>
