@@ -4,6 +4,8 @@ export type Subject = {
   progress: number;
   syllabus: string;
   color: string;
+  quizzes?: string;
+  pyqs?: string;
 };
 
 export type Todo = {

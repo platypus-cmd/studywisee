@@ -48,6 +48,14 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
       )
     );
   };
+  
+  const handleDetailsChange = (subjectId: string, details: Partial<Pick<Subject, 'syllabus' | 'quizzes' | 'pyqs'>>) => {
+    setSubjects(prevSubjects =>
+      prevSubjects.map(s =>
+        s.id === subjectId ? { ...s, ...details } : s
+      )
+    );
+  };
 
   if (!selectedSubject) {
     // You can show a loading state here
@@ -111,6 +119,7 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
                 setGeneratedSchedule={setGeneratedSchedule}
                 isGenerating={isGenerating}
                 onProgressChange={handleProgressChange}
+                onDetailsChange={handleDetailsChange}
               />
             </main>
           </div>

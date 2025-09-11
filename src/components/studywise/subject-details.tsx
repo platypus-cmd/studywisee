@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { type Subject } from '@/lib/data';
 import { BrainCircuitIcon } from '@/components/icons';
-import { type Dispatch, type SetStateAction } from 'react';
+import { type Dispatch, type SetStateAction, useState, useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Progress } from '@/components/ui/progress';
@@ -23,6 +23,7 @@ interface SubjectDetailsProps {
   setGeneratedSchedule: Dispatch<SetStateAction<string | null>>;
   isGenerating: boolean;
   onProgressChange: (subjectId: string, newProgress: number) => void;
+  onDetailsChange: (subjectId: string, details: Partial<Pick<Subject, 'syllabus' | 'quizzes' | 'pyqs'>>) => void;
 }
 
 function GenerateButton({ isGenerating }: { isGenerating: boolean }) {
@@ -48,8 +49,29 @@ function GenerateButton({ isGenerating }: { isGenerating: boolean }) {
   );
 }
 
-export default function SubjectDetails({ subject, subjects, setIsGenerating, setGeneratedSchedule, isGenerating, onProgressChange }: SubjectDetailsProps) {
+export default function SubjectDetails({ subject, subjects, setIsGenerating, setGeneratedSchedule, isGenerating, onProgressChange, onDetailsChange }: SubjectDetailsProps) {
   const { toast } = useToast();
+  const [syllabus, setSyllabus] = useState(subject.syllabus);
+  const [quizzes, setQuizzes] = useState(subject.quizzes || '');
+  const [pyqs, setPyqs] = useState(subject.pyqs || '');
+
+  useEffect(() => {
+    setSyllabus(subject.syllabus);
+    setQuizzes(subject.quizzes || '');
+    setPyqs(subject.pyqs || '');
+  }, [subject]);
+
+  const handleBlur = (field: 'syllabus' | 'quizzes' | 'pyqs') => {
+    onDetailsChange(subject.id, {
+        syllabus,
+        quizzes,
+        pyqs,
+    });
+    toast({
+        title: "Saved!",
+        description: `Your ${field} has been updated.`,
+    });
+  };
   
   const initialState = { success: false, data: null, error: null };
   
@@ -86,7 +108,7 @@ export default function SubjectDetails({ subject, subjects, setIsGenerating, set
         <CardTitle className="text-xl">{subject.name}</CardTitle>
         <CardDescription>Syllabus and AI schedule generation</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col gap-6">
+      <CardContent className="flex-1 flex flex-col gap-6 overflow-y-auto">
         <div>
           <Label className="text-muted-foreground mb-2 block">Progress: {subject.progress}%</Label>
           <div className='flex items-center gap-4'>
@@ -102,9 +124,37 @@ export default function SubjectDetails({ subject, subjects, setIsGenerating, set
         </div>
         <div>
           <Label htmlFor="syllabus" className="text-muted-foreground mb-2 block">Syllabus</Label>
-          <Textarea id="syllabus" readOnly value={subject.syllabus} className="h-32 bg-white/5 font-code text-xs resize-none" />
+          <Textarea 
+            id="syllabus"
+            value={syllabus} 
+            onChange={(e) => setSyllabus(e.target.value)}
+            onBlur={() => handleBlur('syllabus')}
+            className="h-32 bg-white/5 font-code text-xs resize-none" 
+          />
         </div>
-        <form action={dispatch} className="flex-1 flex flex-col justify-end gap-4">
+        <div>
+          <Label htmlFor="quizzes" className="text-muted-foreground mb-2 block">Quizzes</Label>
+          <Textarea 
+            id="quizzes"
+            value={quizzes}
+            onChange={(e) => setQuizzes(e.target.value)}
+            onBlur={() => handleBlur('quizzes')}
+            placeholder="Links to quizzes, notes, etc."
+            className="h-24 bg-white/5 font-code text-xs resize-none" 
+          />
+        </div>
+        <div>
+          <Label htmlFor="pyqs" className="text-muted-foreground mb-2 block">Past Year Questions (PYQs)</Label>
+          <Textarea 
+            id="pyqs"
+            value={pyqs}
+            onChange={(e) => setPyqs(e.target.value)}
+            onBlur={() => handleBlur('pyqs')}
+            placeholder="Links to past papers, important questions, etc."
+            className="h-24 bg-white/5 font-code text-xs resize-none" 
+          />
+        </div>
+        <form action={dispatch} className="flex-1 flex flex-col justify-end gap-4 mt-auto">
             <div>
                 <Label htmlFor="deadlines" className="mb-2 block">Important Deadlines</Label>
                 <Textarea id="deadlines" name="deadlines" placeholder="e.g., Mid-term exam on Oct 25th, Project due Nov 10th." className="bg-input" />
