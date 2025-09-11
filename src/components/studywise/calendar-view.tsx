@@ -2,7 +2,7 @@
 
 import { Calendar } from '@/components/ui/calendar';
 import { Card } from '@/components/ui/card';
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { type CalendarEvent } from '@/lib/data';
 
 interface CalendarViewProps {
@@ -12,6 +12,11 @@ interface CalendarViewProps {
 }
 
 export default function CalendarView({ events, onDateSelect, selectedDate }: CalendarViewProps) {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const eventsByDate = useMemo(() => {
     const map = new Map<string, CalendarEvent[]>();
@@ -52,7 +57,7 @@ export default function CalendarView({ events, onDateSelect, selectedDate }: Cal
             );
           },
         }}
-        disabled={(date) => date < new Date(new Date().setDate(new Date().getDate() - 1))} // disable past dates
+        disabled={isClient ? (date) => date < new Date(new Date().setDate(new Date().getDate() - 1)) : () => true} // disable past dates on client
         initialFocus
       />
     </Card>
