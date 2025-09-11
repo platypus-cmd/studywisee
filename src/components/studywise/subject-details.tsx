@@ -55,8 +55,22 @@ export default function SubjectDetails({ subjects, setIsGenerating, setGenerated
     setIsGenerating(true);
     const deadlines = formData.get('deadlines') as string;
     const userDescription = formData.get('userDescription') as string;
+    
+    const subjectsPayload = subjects.map(s => ({ name: s.name, syllabus: s.syllabus }));
+
+    if (subjectsPayload.length === 0) {
+        toast({
+            variant: 'destructive',
+            title: 'No Subjects Added',
+            description: 'Please add at least one subject before generating a schedule.',
+        });
+        setIsGenerating(false);
+        return { ...initialState, error: 'No subjects' };
+    }
+
 
     const result = await getStudySchedule({
+        subjects: subjectsPayload,
         deadlines,
         userDescription
     });
@@ -81,7 +95,7 @@ export default function SubjectDetails({ subjects, setIsGenerating, setGenerated
     <Card className="bg-card/50 border-white/10 h-full flex flex-col">
       <CardHeader>
         <CardTitle className="text-xl">Generate Schedule</CardTitle>
-        <CardDescription>AI schedule generation</CardDescription>
+        <CardDescription>AI will use your subjects, syllabi, and deadlines to create a smart study plan.</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col gap-6 overflow-y-auto">
         <form action={dispatch} className="flex-1 flex flex-col justify-end gap-4 mt-auto">

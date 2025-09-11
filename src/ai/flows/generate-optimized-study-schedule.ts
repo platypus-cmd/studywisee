@@ -12,6 +12,14 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateOptimizedStudyScheduleInputSchema = z.object({
+  subjects: z
+    .array(
+      z.object({
+        name: z.string(),
+        syllabus: z.string(),
+      })
+    )
+    .describe('An array of subjects with their names and syllabi.'),
   deadlines: z.string().describe('A description of all important deadlines'),
   userDescription: z.string().optional().describe('Any information about the user'),
 });
@@ -34,8 +42,14 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateOptimizedStudyScheduleOutputSchema},
   prompt: `You are an AI assistant designed to generate optimized study schedules for students.
 
-  Consider the user's deadlines to create a study schedule that maximizes learning outcomes.
+  Consider the user's list of subjects, their corresponding syllabi, and important deadlines to create a study schedule that maximizes learning outcomes.
   The study schedule should be realistic and take into account the time required for each topic.
+
+  Subjects and Syllabi:
+  {{#each subjects}}
+  - Subject: {{name}}
+    Syllabus: {{syllabus}}
+  {{/each}}
 
   Deadlines: {{deadlines}}
 
@@ -43,8 +57,8 @@ const prompt = ai.definePrompt({
   User Description: {{userDescription}}
   {{/if}}
 
-  Generate an optimized study schedule:
-  `, // Handlebars template here
+  Generate an optimized study schedule based on all these factors:
+  `,
 });
 
 const generateOptimizedStudyScheduleFlow = ai.defineFlow(
