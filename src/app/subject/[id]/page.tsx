@@ -1,12 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { use } from 'react';
 import { notFound, useRouter, useParams } from 'next/navigation';
 import { useAppContext } from '@/context/app-context';
 import { type Subject } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft, BookOpen, BrainCircuit, FileText, HelpCircle } from 'lucide-react';
 import { BrainCircuitIcon } from '@/components/icons';
@@ -19,6 +19,7 @@ export default function SubjectPage() {
   const id = params.id as string;
 
   const [subject, setSubject] = useState<Subject | undefined>(undefined);
+  const [name, setName] = useState('');
   const [syllabus, setSyllabus] = useState('');
   const [quizzes, setQuizzes] = useState('');
   const [pyqs, setPyqs] = useState('');
@@ -27,6 +28,7 @@ export default function SubjectPage() {
     const foundSubject = subjects.find(s => s.id === id);
     if (foundSubject) {
       setSubject(foundSubject);
+      setName(foundSubject.name);
       setSyllabus(foundSubject.syllabus || '');
       setQuizzes(foundSubject.quizzes || '');
       setPyqs(foundSubject.pyqs || '');
@@ -35,7 +37,7 @@ export default function SubjectPage() {
     }
   }, [id, subjects]);
 
-  const handleUpdate = (field: 'syllabus' | 'quizzes' | 'pyqs', value: string) => {
+  const handleUpdate = (field: 'name' | 'syllabus' | 'quizzes' | 'pyqs', value: string) => {
     if (subject) {
       updateSubject(subject.id, { [field]: value });
     }
@@ -66,11 +68,19 @@ export default function SubjectPage() {
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 <Card className="bg-transparent border-none shadow-none">
                 <CardHeader>
-                    <div className="flex items-center gap-4">
-                        <div className={`w-4 h-4 rounded-full ${subject.color}`} />
-                        <CardTitle className="text-4xl font-bold text-primary">{subject.name}</CardTitle>
+                    <div className="flex items-start gap-4">
+                        <div className={`mt-4 w-4 h-4 rounded-full ${subject.color}`} />
+                        <div className="w-full">
+                            <Input 
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                onBlur={() => handleUpdate('name', name)}
+                                placeholder="Subject Name"
+                                className="text-4xl font-bold text-primary bg-transparent border-none focus:ring-0 focus:border-b-2 focus:border-primary p-0 h-auto"
+                            />
+                            <CardDescription className="text-lg mt-2">Manage your study materials for this subject.</CardDescription>
+                        </div>
                     </div>
-                    <CardDescription className="text-lg mt-2">Manage your study materials for this subject.</CardDescription>
                 </CardHeader>
                 <CardContent className="mt-6 space-y-8">
                     <div className="space-y-2">
