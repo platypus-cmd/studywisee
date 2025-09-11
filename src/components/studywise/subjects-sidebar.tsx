@@ -31,9 +31,9 @@ export default function SubjectsSidebar({ subjects, onAddSubject, onDeleteSubjec
           <SheetTitle className="text-xl font-bold">Menu</SheetTitle>
         </SheetHeader>
       <div className="p-4 space-y-4 flex-1 overflow-y-auto">
-        <Accordion type="multiple" defaultValue={['subjects-accordion', 'ai-tools-accordion']} className="w-full">
+        <Accordion type="multiple" defaultValue={['subjects-accordion']} className="w-full">
           <AccordionItem value="subjects-accordion">
-            <AccordionTrigger className="text-lg font-semibold text-foreground/80 hover:no-underline hover:text-foreground">Subjects</AccordionTrigger>
+            <AccordionTrigger className="text-lg font-semibold text-foreground hover:no-underline">Subjects</AccordionTrigger>
             <AccordionContent>
               <div className="space-y-2">
                 {subjects.map((subject) => (
@@ -66,22 +66,18 @@ export default function SubjectsSidebar({ subjects, onAddSubject, onDeleteSubjec
               </div>
             </AccordionContent>
           </AccordionItem>
-          <AccordionItem value="ai-tools-accordion">
-            <AccordionTrigger className="text-lg font-semibold text-foreground/80 hover:no-underline hover:text-foreground">AI Tools</AccordionTrigger>
-            <AccordionContent>
-                <div className="space-y-2">
-                    <SheetClose asChild>
-                      <Link href="/ai-timetable" className="flex-1">
-                          <div className="flex items-center gap-3 p-2 rounded-md transition-colors hover:bg-white/5">
-                            <Wand2 className="w-4 h-4 text-accent" />
-                            <span className="font-medium text-foreground/90">AI Time Table</span>
-                          </div>
-                      </Link>
-                    </SheetClose>
-                </div>
-            </AccordionContent>
-          </AccordionItem>
         </Accordion>
+        <div className="space-y-2">
+            <h3 className="text-lg font-semibold text-foreground">AI Tools</h3>
+            <SheetClose asChild>
+              <Link href="/ai-timetable" className="flex-1">
+                  <div className="flex items-center gap-3 p-2 rounded-md transition-colors hover:bg-white/5">
+                    <Wand2 className="w-4 h-4 text-accent" />
+                    <span className="font-medium text-foreground/90">AI Time Table</span>
+                  </div>
+              </Link>
+            </SheetClose>
+        </div>
       </div>
     </div>
   );
