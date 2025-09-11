@@ -2,27 +2,60 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BrainCircuit, Calendar as CalendarIcon, Loader2, Sparkles } from 'lucide-react';
+import { ArrowLeft, BrainCircuit, Calendar as CalendarIcon, Loader2, Sparkles, Trash2, PlusCircle } from 'lucide-react';
 import Link from 'next/link';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { useAppContext } from '@/context/app-context';
 import { generateTimetable, type GenerateTimetableOutput } from '@/ai/flows/time-table-flow';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+
+interface Subject {
+    id: string;
+    name: string;
+    syllabus: string;
+}
 
 export default function AiTimetablePage() {
-  const { subjects } = useAppContext();
+  const [subjects, setSubjects] = useState<Subject[]>([]);
+  const [newSubjectName, setNewSubjectName] = useState('');
+  const [newSubjectSyllabus, setNewSubjectSyllabus] = useState('');
+  
   const [deadline, setDeadline] = useState<Date | undefined>();
   const [timetable, setTimetable] = useState<GenerateTimetableOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const handleAddSubject = () => {
+    if (newSubjectName.trim() && newSubjectSyllabus.trim()) {
+      const newSubject: Subject = {
+        id: `temp-subj-${Date.now()}`,
+        name: newSubjectName.trim(),
+        syllabus: newSubjectSyllabus.trim(),
+      };
+      setSubjects(prev => [...prev, newSubject]);
+      setNewSubjectName('');
+      setNewSubjectSyllabus('');
+    }
+  };
+
+  const handleUpdateSubject = (id: string, field: 'name' | 'syllabus', value: string) => {
+    setSubjects(prev => prev.map(s => s.id === id ? { ...s, [field]: value } : s));
+  };
+
+  const handleDeleteSubject = (id: string) => {
+    setSubjects(prev => prev.filter(s => s.id !== id));
+  };
+
   const handleGenerate = async () => {
     if (!deadline || subjects.length === 0) {
-      setError('Please select at least one subject and a deadline.');
+      setError('Please add at least one subject and select a deadline.');
       return;
     }
     setIsLoading(true);
@@ -62,59 +95,110 @@ export default function AiTimetablePage() {
                             <BrainCircuit className="h-8 w-8 text-primary" />
                             <div>
                                 <h2 className="text-lg font-bold">Create Your Study Plan</h2>
-                                <p className="text-muted-foreground text-sm">Select a deadline and let AI generate a personalized timetable for your subjects.</p>
+                                <p className="text-muted-foreground text-sm">Add subjects, their syllabus, set a deadline, and let AI generate a personalized timetable.</p>
                             </div>
                         </div>
 
-                        {subjects.length === 0 ? (
-                           <Alert variant="destructive">
-                            <Sparkles className="h-4 w-4" />
-                            <AlertTitle>No Subjects Found</AlertTitle>
-                            <AlertDescription>
-                                Please <Link href="/" className="font-bold underline">add at least one subject</Link> to generate a timetable.
-                            </AlertDescription>
-                           </Alert>
-                        ) : (
-                          <div className="w-full flex flex-col md:flex-row items-center justify-center gap-4">
-                              <Popover>
-                                <PopoverTrigger asChild>
-                                  <Button
-                                    variant={"outline"}
-                                    className={cn(
-                                      "w-full md:w-[280px] justify-start text-left font-normal",
-                                      !deadline && "text-muted-foreground"
-                                    )}
-                                  >
-                                    <CalendarIcon className="mr-2 h-4 w-4" />
-                                    {deadline ? format(deadline, "PPP") : <span>Pick a deadline</span>}
-                                  </Button>
-                                </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0">
-                                  <Calendar
-                                    mode="single"
-                                    selected={deadline}
-                                    onSelect={setDeadline}
-                                    disabled={(date) => date < new Date(new Date().setDate(new Date().getDate() - 1))}
-                                    initialFocus
-                                  />
-                                </PopoverContent>
-                              </Popover>
+                        <Card className="w-full bg-card/50 border-white/10">
+                            <CardHeader>
+                                <CardTitle>Manage Subjects</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                {subjects.map((subject) => (
+                                    <div key={subject.id} className="flex flex-col md:flex-row items-start gap-2 p-3 rounded-md bg-input/50 border border-white/10">
+                                        <div className="flex-1 w-full">
+                                            <Label htmlFor={`name-${subject.id}`} className="sr-only">Subject Name</Label>
+                                            <Input
+                                                id={`name-${subject.id}`}
+                                                value={subject.name}
+                                                onChange={(e) => handleUpdateSubject(subject.id, 'name', e.target.value)}
+                                                placeholder="Subject Name"
+                                                className="bg-transparent border-0"
+                                            />
+                                        </div>
+                                        <div className="flex-1 w-full">
+                                             <Label htmlFor={`syllabus-${subject.id}`} className="sr-only">Syllabus</Label>
+                                             <Textarea
+                                                id={`syllabus-${subject.id}`}
+                                                value={subject.syllabus}
+                                                onChange={(e) => handleUpdateSubject(subject.id, 'syllabus', e.target.value)}
+                                                placeholder="Syllabus"
+                                                className="bg-transparent border-0 h-10"
+                                             />
+                                        </div>
+                                        <Button variant="ghost" size="icon" className="text-red-500" onClick={() => handleDeleteSubject(subject.id)}>
+                                            <Trash2 className="h-4 w-4" />
+                                        </Button>
+                                    </div>
+                                ))}
+                                <div className="flex flex-col md:flex-row items-start gap-2 p-3 rounded-md border border-dashed border-white/20">
+                                     <div className="flex-1 w-full">
+                                        <Label htmlFor="new-subject-name" className="sr-only">New Subject Name</Label>
+                                        <Input
+                                            id="new-subject-name"
+                                            value={newSubjectName}
+                                            onChange={(e) => setNewSubjectName(e.target.value)}
+                                            placeholder="New Subject Name"
+                                            className="bg-input"
+                                        />
+                                    </div>
+                                    <div className="flex-1 w-full">
+                                        <Label htmlFor="new-subject-syllabus" className="sr-only">New Subject Syllabus</Label>
+                                        <Textarea
+                                            id="new-subject-syllabus"
+                                            value={newSubjectSyllabus}
+                                            onChange={(e) => setNewSubjectSyllabus(e.target.value)}
+                                            placeholder="Syllabus for new subject"
+                                            className="bg-input"
+                                        />
+                                    </div>
+                                    <Button onClick={handleAddSubject}>
+                                        <PlusCircle className="mr-2 h-4 w-4" /> Add
+                                    </Button>
+                                </div>
+                            </CardContent>
+                        </Card>
 
-                              <Button onClick={handleGenerate} disabled={isLoading || !deadline || subjects.length === 0} className="w-full md:w-auto">
-                                {isLoading ? (
-                                  <>
-                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    Generating...
-                                  </>
-                                ) : (
-                                  <>
-                                    <Sparkles className="mr-2 h-4 w-4" />
-                                    Generate Timetable
-                                  </>
-                                )}
-                              </Button>
-                          </div>
-                        )}
+
+                        <div className="w-full flex flex-col md:flex-row items-center justify-center gap-4">
+                            <Popover>
+                              <PopoverTrigger asChild>
+                                <Button
+                                  variant={"outline"}
+                                  className={cn(
+                                    "w-full md:w-[280px] justify-start text-left font-normal",
+                                    !deadline && "text-muted-foreground"
+                                  )}
+                                >
+                                  <CalendarIcon className="mr-2 h-4 w-4" />
+                                  {deadline ? format(deadline, "PPP") : <span>Pick a deadline</span>}
+                                </Button>
+                              </PopoverTrigger>
+                              <PopoverContent className="w-auto p-0">
+                                <Calendar
+                                  mode="single"
+                                  selected={deadline}
+                                  onSelect={setDeadline}
+                                  disabled={(date) => date < new Date(new Date().setDate(new Date().getDate() - 1))}
+                                  initialFocus
+                                />
+                              </PopoverContent>
+                            </Popover>
+
+                            <Button onClick={handleGenerate} disabled={isLoading || !deadline || subjects.length === 0} className="w-full md:w-auto">
+                              {isLoading ? (
+                                <>
+                                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                  Generating...
+                                </>
+                              ) : (
+                                <>
+                                  <Sparkles className="mr-2 h-4 w-4" />
+                                  Generate Timetable
+                                </>
+                              )}
+                            </Button>
+                        </div>
 
 
                         {error && (
