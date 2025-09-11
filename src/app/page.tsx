@@ -41,10 +41,9 @@ export default function Home() {
   const [userName, setUserName] = useState('');
   
   useEffect(() => {
-    if (!selectedDate) {
-      setSelectedDate(new Date());
-    }
-  }, [selectedDate]);
+    // This will only run on the client, after initial hydration
+    setSelectedDate(new Date());
+  }, []);
 
   const handleAddTodoWithNotification = (todo: Omit<Todo, 'id' | 'completed'>) => {
     const newTodo = addTodo(todo);
