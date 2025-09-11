@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound, useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { initialSubjects, type Subject, type Notification, initialNotifications } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
@@ -16,7 +16,8 @@ import { Input } from '@/components/ui/input';
 import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
 import { subjectColors } from '@/lib/data';
 
-export default function SubjectPage({ params }: { params: { id: string } }) {
+export default function SubjectPage() {
+  const params = useParams<{ id: string }>();
   const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
