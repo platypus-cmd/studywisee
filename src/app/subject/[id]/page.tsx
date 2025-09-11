@@ -3,7 +3,7 @@
 import { useState, useEffect, use } from 'react';
 import { notFound, useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
-import { initialSubjects, type Subject, type Notification, initialNotifications } from '@/lib/data';
+import { type Subject, type Notification } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import SubjectDetails from '@/components/studywise/subject-details';
 import StudywiseHeader from '@/components/studywise/studywise-header';
@@ -14,15 +14,22 @@ import { Button } from '@/components/ui/button';
 import { Menu, Home } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
-import { subjectColors } from '@/lib/data';
+import { useAppContext } from '@/context/app-context';
 
 export default function SubjectPage() {
-  const params = useParams<{ id: string }>();
-  const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
+  const params = use(useParams<{ id: string }>());
+  const { 
+    subjects, 
+    addSubject, 
+    deleteSubject,
+    updateSubjectProgress,
+    updateSubjectDetails
+  } = useAppContext();
+
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [userName, setUserName] = useState('');
-  const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
   const [isAddSubjectDialogOpen, setIsAddSubjectDialogOpen] = useState(false);
   const router = useRouter();
 
@@ -30,40 +37,18 @@ export default function SubjectPage() {
 
   useEffect(() => {
     const subject = subjects.find(s => s.id === params.id);
+    if(subjects.length > 0 && !subject) {
+      // If subjects are loaded but this one doesn't exist, go to dashboard
+      router.push('/');
+    }
     setSelectedSubject(subject);
-  }, [params.id, subjects]);
-
-  const handleAddSubject = (subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
-    const newSubject: Subject = {
-      ...subject,
-      id: `subject-${Date.now()}`,
-      progress: 0,
-      color: subjectColors[subjects.length % subjectColors.length],
-    };
-    setSubjects(prevSubjects => [...prevSubjects, newSubject]);
-  };
-
+  }, [params.id, subjects, router]);
+  
   const handleDeleteSubject = (subjectId: string) => {
-    setSubjects(prevSubjects => prevSubjects.filter(s => s.id !== subjectId));
+    deleteSubject(subjectId);
     if (params.id === subjectId) {
       router.push('/');
     }
-  };
-  
-  const handleProgressChange = (subjectId: string, newProgress: number) => {
-    setSubjects(prevSubjects =>
-      prevSubjects.map(s =>
-        s.id === subjectId ? { ...s, progress: newProgress } : s
-      )
-    );
-  };
-  
-  const handleDetailsChange = (subjectId: string, details: Partial<Pick<Subject, 'syllabus' | 'quizzes' | 'pyqs'>>) => {
-    setSubjects(prevSubjects =>
-      prevSubjects.map(s =>
-        s.id === subjectId ? { ...s, ...details } : s
-      )
-    );
   };
 
   if (!selectedSubject) {
@@ -128,8 +113,8 @@ export default function SubjectPage() {
                 setIsGenerating={setIsGenerating}
                 setGeneratedSchedule={setGeneratedSchedule}
                 isGenerating={isGenerating}
-                onProgressChange={handleProgressChange}
-                onDetailsChange={handleDetailsChange}
+                onProgressChange={updateSubjectProgress}
+                onDetailsChange={updateSubjectDetails}
               />
             </main>
           </div>
@@ -143,7 +128,7 @@ export default function SubjectPage() {
       <AddSubjectDialog
         isOpen={isAddSubjectDialogOpen}
         setIsOpen={setIsAddSubjectDialogOpen}
-        onAddSubject={handleAddSubject}
+        onAddSubject={(subject) => addSubject(subject)}
       />
     </div>
   );

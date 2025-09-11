@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { initialSubjects, initialTodos, initialEvents, type Subject, type Todo, type CalendarEvent, type Notification, initialNotifications, subjectColors } from '@/lib/data';
+import { type Subject, type Todo, type CalendarEvent, type Notification, subjectColors } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import MainDashboard from '@/components/studywise/main-dashboard';
 import StudywiseHeader from '@/components/studywise/studywise-header';
@@ -15,13 +15,24 @@ import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
 import { Input } from '@/components/ui/input';
 import { formatDistanceToNow } from 'date-fns';
+import { useAppContext } from '@/context/app-context';
 
 
 export default function Home() {
-  const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
-  const [todos, setTodos] = useState<Todo[]>(initialTodos);
-  const [events, setEvents] = useState<CalendarEvent[]>(initialEvents);
-  const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
+  const { 
+    subjects, 
+    addSubject, 
+    deleteSubject,
+    todos,
+    addTodo,
+    toggleTodo,
+    deleteTodo,
+    events,
+    addEvent,
+    deleteEvent,
+  } = useAppContext();
+  
+  const [notifications, setNotifications] = useState<Notification[]>([]);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
@@ -35,29 +46,11 @@ export default function Home() {
     }
   }, [selectedDate]);
 
-  const handleTodoToggle = (todoId: string) => {
-    setTodos(prevTodos =>
-      prevTodos.map(todo =>
-        todo.id === todoId ? { ...todo, completed: !todo.completed } : todo
-      )
-    );
-  };
-
-  const handleDeleteTodo = (todoId: string) => {
-    setTodos(prevTodos => prevTodos.filter(todo => todo.id !== todoId));
-  };
-  
-  const handleAddTodo = (todo: Omit<Todo, 'id' | 'completed'>) => {
-    const newTodo: Todo = {
-      ...todo,
-      id: `todo-${Date.now()}`,
-      completed: false,
-    };
-    setTodos(prevTodos => [...prevTodos, newTodo]);
-    
+  const handleAddTodoWithNotification = (todo: Omit<Todo, 'id' | 'completed'>) => {
+    const newTodo = addTodo(todo);
     const newNotification: Notification = {
       id: `notif-${Date.now()}`,
-      message: `New task added: "${todo.task}"`,
+      message: `New task added: "${newTodo.task}"`,
       time: 'Just now',
       type: 'task',
       read: false,
@@ -74,12 +67,8 @@ export default function Home() {
     setIsAddEventDialogOpen(true);
   }
 
-  const handleAddEvent = (event: Omit<CalendarEvent, 'id'>) => {
-    const newEvent: CalendarEvent = {
-      ...event,
-      id: `evt-${Date.now()}`
-    };
-    setEvents(prevEvents => [...prevEvents, newEvent]);
+  const handleAddEventWithNotification = (event: Omit<CalendarEvent, 'id'>) => {
+    const newEvent = addEvent(event);
 
     const timeToEvent = formatDistanceToNow(newEvent.date, { addSuffix: true });
     const newNotification: Notification = {
@@ -92,32 +81,17 @@ export default function Home() {
     setNotifications(prev => [newNotification, ...prev]);
   };
   
-  const handleDeleteEvent = (eventId: string) => {
-    setEvents(prevEvents => prevEvents.filter(event => event.id !== eventId));
-  };
-
-  const handleAddSubject = (subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
-    const newSubject: Subject = {
-      ...subject,
-      id: `subject-${Date.now()}`,
-      progress: 0,
-      color: subjectColors[subjects.length % subjectColors.length],
-    };
-    setSubjects(prevSubjects => [...prevSubjects, newSubject]);
+  const handleAddSubjectWithNotification = (subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
+    const newSubject = addSubject(subject);
     
     const newNotification: Notification = {
       id: `notif-${Date.now()}`,
-      message: `New subject added: "${subject.name}"`,
+      message: `New subject added: "${newSubject.name}"`,
       time: 'Just now',
       type: 'task', // Or a new type 'subject'
       read: false,
     };
     setNotifications(prev => [newNotification, ...prev]);
-  };
-
-  const handleDeleteSubject = (subjectId: string) => {
-    setSubjects(prevSubjects => prevSubjects.filter(s => s.id !== subjectId));
-    setTodos(prevTodos => prevTodos.filter(t => t.subjectId !== subjectId));
   };
 
   const selectedDateEvents = events.filter(event => 
@@ -141,7 +115,7 @@ export default function Home() {
                 <SubjectsSidebar
                   subjects={subjects}
                   onAddSubjectClick={() => setIsAddSubjectDialogOpen(true)}
-                  onDeleteSubject={handleDeleteSubject}
+                  onDeleteSubject={deleteSubject}
                 />
               </SheetContent>
             </Sheet>
@@ -166,15 +140,15 @@ export default function Home() {
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 <MainDashboard 
                   todos={todos} 
-                  onTodoToggle={handleTodoToggle}
-                  onDeleteTodo={handleDeleteTodo}
+                  onTodoToggle={toggleTodo}
+                  onDeleteTodo={deleteTodo}
                   onAddTodoClick={() => setIsAddTodoDialogOpen(true)}
                   events={events}
                   onDateSelect={handleDateSelect}
                   selectedDate={selectedDate}
                   selectedDateEvents={selectedDateEvents}
                   onAddEventClick={openAddEventDialog}
-                  onDeleteEvent={handleDeleteEvent}
+                  onDeleteEvent={deleteEvent}
                 />
             </main>
           </div>
@@ -189,17 +163,17 @@ export default function Home() {
         isOpen={isAddEventDialogOpen}
         setIsOpen={setIsAddEventDialogOpen}
         date={selectedDate}
-        onAddEvent={handleAddEvent}
+        onAddEvent={handleAddEventWithNotification}
       />
       <AddTodoDialog
         isOpen={isAddTodoDialogOpen}
         setIsOpen={setIsAddTodoDialogOpen}
-        onAddTodo={handleAddTodo}
+        onAddTodo={handleAddTodoWithNotification}
       />
       <AddSubjectDialog
         isOpen={isAddSubjectDialogOpen}
         setIsOpen={setIsAddSubjectDialogOpen}
-        onAddSubject={handleAddSubject}
+        onAddSubject={handleAddSubjectWithNotification}
       />
     </div>
   );

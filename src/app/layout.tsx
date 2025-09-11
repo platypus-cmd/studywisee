@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Space_Grotesk, Source_Code_Pro } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
+import { AppProvider } from '@/context/app-context';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -28,7 +29,9 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${sourceCodePro.variable} font-body antialiased`}
       >
-        {children}
+        <AppProvider>
+          {children}
+        </AppProvider>
         <Toaster />
       </body>
     </html>
