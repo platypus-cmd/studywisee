@@ -1,18 +1,16 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { type Subject, type Todo, type CalendarEvent, type Notification, subjectColors } from '@/lib/data';
-import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
+import { type Todo, type CalendarEvent, type Notification } from '@/lib/data';
 import MainDashboard from '@/components/studywise/main-dashboard';
 import StudywiseHeader from '@/components/studywise/studywise-header';
 import { GenerateScheduleDialog } from '@/components/studywise/generate-schedule-dialog';
 import { ArchitecturalBackground } from '@/components/studywise/architectural-background';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Menu } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
-import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
 import { Input } from '@/components/ui/input';
 import { formatDistanceToNow } from 'date-fns';
 import { useAppContext } from '@/context/app-context';
@@ -20,9 +18,6 @@ import { useAppContext } from '@/context/app-context';
 
 export default function Home() {
   const { 
-    subjects, 
-    addSubject, 
-    deleteSubject,
     todos,
     addTodo,
     toggleTodo,
@@ -36,7 +31,6 @@ export default function Home() {
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
-  const [isAddSubjectDialogOpen, setIsAddSubjectDialogOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [userName, setUserName] = useState('');
   
@@ -80,19 +74,6 @@ export default function Home() {
     setNotifications(prev => [newNotification, ...prev]);
   };
   
-  const handleAddSubjectWithNotification = (subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
-    const newSubject = addSubject(subject);
-    
-    const newNotification: Notification = {
-      id: `notif-${Date.now()}`,
-      message: `New subject added: "${newSubject.name}"`,
-      time: 'Just now',
-      type: 'task', // Or a new type 'subject'
-      read: false,
-    };
-    setNotifications(prev => [newNotification, ...prev]);
-  };
-
   const selectedDateEvents = events.filter(event => 
     selectedDate && event.date.toDateString() === selectedDate.toDateString()
   );
@@ -111,11 +92,14 @@ export default function Home() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r-0 h-full md:h-[calc(90vh-1px)] md:top-[calc(5vh+1px)] md:rounded-l-xl">
-                <SubjectsSidebar
-                  subjects={subjects}
-                  onAddSubjectClick={() => setIsAddSubjectDialogOpen(true)}
-                  onDeleteSubject={deleteSubject}
-                />
+                <SheetHeader className="p-4 border-b border-white/10 flex flex-row items-center justify-start gap-4">
+                  <SheetClose asChild>
+                    <Button variant="ghost" size="icon">
+                      <Menu className="h-5 w-5" />
+                    </Button>
+                  </SheetClose>
+                  <SheetTitle className="text-xl font-bold">Menu</SheetTitle>
+                </SheetHeader>
               </SheetContent>
             </Sheet>
           </div>
@@ -168,11 +152,6 @@ export default function Home() {
         isOpen={isAddTodoDialogOpen}
         setIsOpen={setIsAddTodoDialogOpen}
         onAddTodo={handleAddTodoWithNotification}
-      />
-      <AddSubjectDialog
-        isOpen={isAddSubjectDialogOpen}
-        setIsOpen={setIsAddSubjectDialogOpen}
-        onAddSubject={handleAddSubjectWithNotification}
       />
     </div>
   );

@@ -15,8 +15,7 @@ interface AppContextType {
   subjects: Subject[];
   addSubject: (subject: Omit<Subject, 'id' | 'progress' | 'color'>) => Subject;
   deleteSubject: (subjectId: string) => void;
-  updateSubjectProgress: (subjectId: string, newProgress: number) => void;
-  updateSubjectDetails: (subjectId: string, details: Partial<Pick<Subject, 'syllabus' | 'quizzes' | 'pyqs'>>) => void;
+  updateSubject: (subjectId: string, updates: Partial<Omit<Subject, 'id'>>) => void;
   todos: Todo[];
   addTodo: (todo: Omit<Todo, 'id' | 'completed'>) => Todo;
   toggleTodo: (todoId: string) => void;
@@ -36,7 +35,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const addSubject = useCallback((subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
     const newSubject: Subject = {
       ...subject,
-      id: `subject-${Date.now()}`,
+      id: `subj-${Date.now()}`,
       progress: 0,
       color: subjectColors[subjects.length % subjectColors.length],
     };
@@ -46,25 +45,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const deleteSubject = useCallback((subjectId: string) => {
     setSubjects(prevSubjects => prevSubjects.filter(s => s.id !== subjectId));
-    setTodos(prevTodos => prevTodos.filter(t => t.subjectId !== subjectId));
   }, []);
 
-  const updateSubjectProgress = useCallback((subjectId: string, newProgress: number) => {
+  const updateSubject = useCallback((subjectId: string, updates: Partial<Omit<Subject, 'id'>>) => {
     setSubjects(prevSubjects =>
       prevSubjects.map(s =>
-        s.id === subjectId ? { ...s, progress: newProgress } : s
+        s.id === subjectId ? { ...s, ...updates } : s
       )
     );
   }, []);
 
-  const updateSubjectDetails = useCallback((subjectId: string, details: Partial<Pick<Subject, 'syllabus' | 'quizzes' | 'pyqs'>>) => {
-    setSubjects(prevSubjects =>
-      prevSubjects.map(s =>
-        s.id === subjectId ? { ...s, ...details } : s
-      )
-    );
-  }, []);
-  
   const addTodo = useCallback((todo: Omit<Todo, 'id' | 'completed'>) => {
     const newTodo: Todo = {
       ...todo,
@@ -105,8 +95,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     subjects,
     addSubject,
     deleteSubject,
-    updateSubjectProgress,
-    updateSubjectDetails,
+    updateSubject,
     todos,
     addTodo,
     toggleTodo,

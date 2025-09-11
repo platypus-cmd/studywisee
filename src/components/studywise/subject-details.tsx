@@ -17,13 +17,10 @@ import { Progress } from '@/components/ui/progress';
 import { Slider } from '@/components/ui/slider';
 
 interface SubjectDetailsProps {
-  subject: Subject;
   subjects: Subject[];
   setIsGenerating: Dispatch<SetStateAction<boolean>>;
   setGeneratedSchedule: Dispatch<SetStateAction<string | null>>;
   isGenerating: boolean;
-  onProgressChange: (subjectId: string, newProgress: number) => void;
-  onDetailsChange: (subjectId: string, details: Partial<Pick<Subject, 'syllabus' | 'quizzes' | 'pyqs'>>) => void;
 }
 
 function GenerateButton({ isGenerating }: { isGenerating: boolean }) {
@@ -49,29 +46,8 @@ function GenerateButton({ isGenerating }: { isGenerating: boolean }) {
   );
 }
 
-export default function SubjectDetails({ subject, subjects, setIsGenerating, setGeneratedSchedule, isGenerating, onProgressChange, onDetailsChange }: SubjectDetailsProps) {
+export default function SubjectDetails({ subjects, setIsGenerating, setGeneratedSchedule, isGenerating }: SubjectDetailsProps) {
   const { toast } = useToast();
-  const [syllabus, setSyllabus] = useState(subject.syllabus);
-  const [quizzes, setQuizzes] = useState(subject.quizzes || '');
-  const [pyqs, setPyqs] = useState(subject.pyqs || '');
-
-  useEffect(() => {
-    setSyllabus(subject.syllabus);
-    setQuizzes(subject.quizzes || '');
-    setPyqs(subject.pyqs || '');
-  }, [subject]);
-
-  const handleBlur = (field: 'syllabus' | 'quizzes' | 'pyqs') => {
-    onDetailsChange(subject.id, {
-        syllabus,
-        quizzes,
-        pyqs,
-    });
-    toast({
-        title: "Saved!",
-        description: `Your ${field} has been updated.`,
-    });
-  };
   
   const initialState = { success: false, data: null, error: null };
   
@@ -81,7 +57,6 @@ export default function SubjectDetails({ subject, subjects, setIsGenerating, set
     const userDescription = formData.get('userDescription') as string;
 
     const result = await getStudySchedule({
-        subjects: subjects.map(s => ({ name: s.name, syllabus: s.syllabus, progress: s.progress })),
         deadlines,
         userDescription
     });
@@ -105,55 +80,10 @@ export default function SubjectDetails({ subject, subjects, setIsGenerating, set
   return (
     <Card className="bg-card/50 border-white/10 h-full flex flex-col">
       <CardHeader>
-        <CardTitle className="text-xl">{subject.name}</CardTitle>
-        <CardDescription>Syllabus and AI schedule generation</CardDescription>
+        <CardTitle className="text-xl">Generate Schedule</CardTitle>
+        <CardDescription>AI schedule generation</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col gap-6 overflow-y-auto">
-        <div>
-          <Label className="text-muted-foreground mb-2 block">Progress: {subject.progress}%</Label>
-          <div className='flex items-center gap-4'>
-            <Slider
-              value={[subject.progress]}
-              onValueChange={(value) => onProgressChange(subject.id, value[0])}
-              max={100}
-              step={1}
-              className="w-full"
-            />
-            <Progress value={subject.progress} className="w-[60%]" indicatorClassName={subject.color} />
-          </div>
-        </div>
-        <div>
-          <Label htmlFor="syllabus" className="text-muted-foreground mb-2 block">Syllabus</Label>
-          <Textarea 
-            id="syllabus"
-            value={syllabus} 
-            onChange={(e) => setSyllabus(e.target.value)}
-            onBlur={() => handleBlur('syllabus')}
-            className="h-32 bg-white/5 font-code text-xs resize-none" 
-          />
-        </div>
-        <div>
-          <Label htmlFor="quizzes" className="text-muted-foreground mb-2 block">Quizzes</Label>
-          <Textarea 
-            id="quizzes"
-            value={quizzes}
-            onChange={(e) => setQuizzes(e.target.value)}
-            onBlur={() => handleBlur('quizzes')}
-            placeholder="Links to quizzes, notes, etc."
-            className="h-24 bg-white/5 font-code text-xs resize-none" 
-          />
-        </div>
-        <div>
-          <Label htmlFor="pyqs" className="text-muted-foreground mb-2 block">Past Year Questions (PYQs)</Label>
-          <Textarea 
-            id="pyqs"
-            value={pyqs}
-            onChange={(e) => setPyqs(e.target.value)}
-            onBlur={() => handleBlur('pyqs')}
-            placeholder="Links to past papers, important questions, etc."
-            className="h-24 bg-white/5 font-code text-xs resize-none" 
-          />
-        </div>
         <form action={dispatch} className="flex-1 flex flex-col justify-end gap-4 mt-auto">
             <div>
                 <Label htmlFor="deadlines" className="mb-2 block">Important Deadlines</Label>
