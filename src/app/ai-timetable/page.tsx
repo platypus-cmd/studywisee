@@ -67,6 +67,7 @@ export default function AiTimetablePage() {
       const input = {
         subjects: subjects.map(s => ({ name: s.name, syllabus: s.syllabus })),
         deadline: deadline.toISOString(),
+        currentDate: new Date().toISOString(),
       };
       const result = await generateTimetable(input);
       setTimetable(result);

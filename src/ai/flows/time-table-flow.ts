@@ -18,6 +18,7 @@ const SubjectSchema = z.object({
 const GenerateTimetableInputSchema = z.object({
   subjects: z.array(SubjectSchema).describe('A list of subjects to include in the timetable.'),
   deadline: z.string().describe('The deadline for completing the study plan, in ISO 8601 format.'),
+  currentDate: z.string().describe("Today's date in ISO 8601 format, to be used as the start date for the plan."),
 });
 export type GenerateTimetableInput = z.infer<typeof GenerateTimetableInputSchema>;
 
@@ -49,7 +50,9 @@ You will be given a list of subjects, their corresponding syllabi, and a final d
 Your goal is to distribute the topics for each subject evenly over the available days, leading up to the deadline.
 Ensure all topics from the syllabus of each subject are covered. You can break down larger syllabus topics into smaller, manageable daily tasks.
 
-Start the plan from today's date. The deadline is {{deadline}}.
+Start the plan from the provided current date.
+Current Date: {{currentDate}}
+Deadline: {{deadline}}
 
 Here are the subjects and their syllabi:
 {{#each subjects}}
@@ -57,7 +60,7 @@ Here are the subjects and their syllabi:
   Syllabus: {{{syllabus}}}
 {{/each}}
 
-Create a timetable that is realistic and helps the student make steady progress. Generate a plan for each day from today until the deadline.
+Create a timetable that is realistic and helps the student make steady progress. Generate a plan for each day from the current date until the deadline.
 Structure your output as an array of timetable entries, where each entry represents a study session for a specific day and topic.
 `,
 });
