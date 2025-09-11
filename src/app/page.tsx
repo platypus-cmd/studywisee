@@ -91,6 +91,10 @@ export default function Home() {
     };
     setNotifications(prev => [newNotification, ...prev]);
   };
+  
+  const handleDeleteEvent = (eventId: string) => {
+    setEvents(prevEvents => prevEvents.filter(event => event.id !== eventId));
+  };
 
   const handleAddSubject = (subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
     const newSubject: Subject = {
@@ -164,6 +168,7 @@ export default function Home() {
                   selectedDate={selectedDate}
                   selectedDateEvents={selectedDateEvents}
                   onAddEventClick={openAddEventDialog}
+                  onDeleteEvent={handleDeleteEvent}
                 />
             </main>
           </div>

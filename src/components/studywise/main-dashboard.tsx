@@ -18,9 +18,10 @@ interface MainDashboardProps {
   selectedDate: Date | undefined;
   selectedDateEvents: CalendarEvent[];
   onAddEventClick: () => void;
+  onDeleteEvent: (id: string) => void;
 }
 
-export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick }: MainDashboardProps) {
+export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick, onDeleteEvent }: MainDashboardProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div className="space-y-8">
@@ -54,7 +55,7 @@ export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAdd
             <CalendarView events={events} onDateSelect={onDateSelect} selectedDate={selectedDate} />
           </CardContent>
         </Card>
-        <EventsView date={selectedDate} events={selectedDateEvents} />
+        <EventsView date={selectedDate} events={selectedDateEvents} onDeleteEvent={onDeleteEvent} />
       </div>
     </div>
   );
