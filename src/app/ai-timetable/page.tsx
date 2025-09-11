@@ -149,7 +149,7 @@ export default function AiTimetablePage() {
                                             id="new-subject-syllabus"
                                             value={newSubjectSyllabus}
                                             onChange={(e) => setNewSubjectSyllabus(e.target.value)}
-                                            placeholder="Syllabus for new subject"
+                                            placeholder="Syllabus"
                                             className="bg-input"
                                         />
                                     </div>
