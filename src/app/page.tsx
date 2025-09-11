@@ -42,6 +42,10 @@ export default function Home() {
       )
     );
   };
+
+  const handleDeleteTodo = (todoId: string) => {
+    setTodos(prevTodos => prevTodos.filter(todo => todo.id !== todoId));
+  };
   
   const handleAddTodo = (todo: Omit<Todo, 'id' | 'completed'>) => {
     const newTodo: Todo = {
@@ -124,7 +128,7 @@ export default function Home() {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r-0 h-[calc(90vh-1px)] top-[calc(5vh+1px)] rounded-l-xl">
+              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r-0 h-full md:h-[calc(90vh-1px)] md:top-[calc(5vh+1px)] md:rounded-l-xl">
                 <SubjectsSidebar
                   subjects={subjects}
                   onAddSubjectClick={() => setIsAddSubjectDialogOpen(true)}
@@ -153,6 +157,7 @@ export default function Home() {
                 <MainDashboard 
                   todos={todos} 
                   onTodoToggle={handleTodoToggle}
+                  onDeleteTodo={handleDeleteTodo}
                   onAddTodoClick={() => setIsAddTodoDialogOpen(true)}
                   events={events}
                   onDateSelect={handleDateSelect}

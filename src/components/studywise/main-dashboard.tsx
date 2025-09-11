@@ -11,6 +11,7 @@ import { Button } from '../ui/button';
 interface MainDashboardProps {
   todos: Todo[];
   onTodoToggle: (id: string) => void;
+  onDeleteTodo: (id: string) => void;
   onAddTodoClick: () => void;
   events: CalendarEvent[];
   onDateSelect: (date: Date | undefined) => void;
@@ -19,7 +20,7 @@ interface MainDashboardProps {
   onAddEventClick: () => void;
 }
 
-export default function MainDashboard({ todos, onTodoToggle, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick }: MainDashboardProps) {
+export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick }: MainDashboardProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div className="space-y-8">
@@ -34,7 +35,7 @@ export default function MainDashboard({ todos, onTodoToggle, onAddTodoClick, eve
             </Button>
           </CardHeader>
           <CardContent className="p-0">
-            <TodoList todos={todos} onTodoToggle={onTodoToggle} />
+            <TodoList todos={todos} onTodoToggle={onTodoToggle} onDeleteTodo={onDeleteTodo} />
           </CardContent>
         </Card>
       </div>
