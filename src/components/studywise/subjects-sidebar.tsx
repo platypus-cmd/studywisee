@@ -16,9 +16,10 @@ import {
 
 interface SubjectsSidebarProps {
   subjects: Subject[];
+  onAddSubjectClick: () => void;
 }
 
-export default function SubjectsSidebar({ subjects }: SubjectsSidebarProps) {
+export default function SubjectsSidebar({ subjects, onAddSubjectClick }: SubjectsSidebarProps) {
   const pathname = usePathname();
 
   return (
@@ -54,7 +55,7 @@ export default function SubjectsSidebar({ subjects }: SubjectsSidebarProps) {
                     </SheetClose>
                   ))}
                 </nav>
-                <Button variant="ghost" className="w-full justify-start gap-2 text-muted-foreground">
+                <Button variant="ghost" className="w-full justify-start gap-2 text-muted-foreground" onClick={onAddSubjectClick}>
                   <PlusCircle className="h-5 w-5" />
                   Add Subject
                 </Button>

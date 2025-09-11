@@ -13,6 +13,8 @@ import { BrainCircuitIcon } from '@/components/icons';
 import { type Dispatch, type SetStateAction } from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Progress } from '@/components/ui/progress';
+import { Slider } from '@/components/ui/slider';
 
 interface SubjectDetailsProps {
   subject: Subject;
@@ -20,6 +22,7 @@ interface SubjectDetailsProps {
   setIsGenerating: Dispatch<SetStateAction<boolean>>;
   setGeneratedSchedule: Dispatch<SetStateAction<string | null>>;
   isGenerating: boolean;
+  onProgressChange: (subjectId: string, newProgress: number) => void;
 }
 
 function GenerateButton({ isGenerating }: { isGenerating: boolean }) {
@@ -45,7 +48,7 @@ function GenerateButton({ isGenerating }: { isGenerating: boolean }) {
   );
 }
 
-export default function SubjectDetails({ subject, subjects, setIsGenerating, setGeneratedSchedule, isGenerating }: SubjectDetailsProps) {
+export default function SubjectDetails({ subject, subjects, setIsGenerating, setGeneratedSchedule, isGenerating, onProgressChange }: SubjectDetailsProps) {
   const { toast } = useToast();
   
   const initialState = { success: false, data: null, error: null };
@@ -84,6 +87,19 @@ export default function SubjectDetails({ subject, subjects, setIsGenerating, set
         <CardDescription>Syllabus and AI schedule generation</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col gap-6">
+        <div>
+          <Label className="text-muted-foreground mb-2 block">Progress: {subject.progress}%</Label>
+          <div className='flex items-center gap-4'>
+            <Slider
+              value={[subject.progress]}
+              onValueChange={(value) => onProgressChange(subject.id, value[0])}
+              max={100}
+              step={1}
+              className="w-full"
+            />
+            <Progress value={subject.progress} className="w-[60%]" indicatorClassName={subject.color} />
+          </div>
+        </div>
         <div>
           <Label htmlFor="syllabus" className="text-muted-foreground mb-2 block">Syllabus</Label>
           <Textarea id="syllabus" readOnly value={subject.syllabus} className="h-32 bg-white/5 font-code text-xs resize-none" />

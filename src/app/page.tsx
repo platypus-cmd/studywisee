@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { initialSubjects, initialTodos, initialEvents, type Subject, type Todo, type CalendarEvent, type Notification, initialNotifications } from '@/lib/data';
+import { initialSubjects, initialTodos, initialEvents, type Subject, type Todo, type CalendarEvent, type Notification, initialNotifications, subjectColors } from '@/lib/data';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import MainDashboard from '@/components/studywise/main-dashboard';
 import StudywiseHeader from '@/components/studywise/studywise-header';
@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Menu } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
+import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
 import { Input } from '@/components/ui/input';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -24,6 +25,7 @@ export default function Home() {
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
+  const [isAddSubjectDialogOpen, setIsAddSubjectDialogOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [userName, setUserName] = useState('');
   
@@ -86,6 +88,25 @@ export default function Home() {
     setNotifications(prev => [newNotification, ...prev]);
   };
 
+  const handleAddSubject = (subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
+    const newSubject: Subject = {
+      ...subject,
+      id: `subject-${Date.now()}`,
+      progress: 0,
+      color: subjectColors[subjects.length % subjectColors.length],
+    };
+    setSubjects(prevSubjects => [...prevSubjects, newSubject]);
+    
+    const newNotification: Notification = {
+      id: `notif-${Date.now()}`,
+      message: `New subject added: "${subject.name}"`,
+      time: 'Just now',
+      type: 'task', // Or a new type 'subject'
+      read: false,
+    };
+    setNotifications(prev => [newNotification, ...prev]);
+  };
+
   const selectedDateEvents = events.filter(event => 
     selectedDate && event.date.toDateString() === selectedDate.toDateString()
   );
@@ -103,9 +124,10 @@ export default function Home() {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r border-white/10 h-[calc(90vh-1px)] top-[calc(5vh+1px)] rounded-l-xl">
+              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r-0 h-[calc(90vh-1px)] top-[calc(5vh+1px)] rounded-l-xl">
                 <SubjectsSidebar
                   subjects={subjects}
+                  onAddSubjectClick={() => setIsAddSubjectDialogOpen(true)}
                 />
               </SheetContent>
             </Sheet>
@@ -157,6 +179,11 @@ export default function Home() {
         isOpen={isAddTodoDialogOpen}
         setIsOpen={setIsAddTodoDialogOpen}
         onAddTodo={handleAddTodo}
+      />
+      <AddSubjectDialog
+        isOpen={isAddSubjectDialogOpen}
+        setIsOpen={setIsAddSubjectDialogOpen}
+        onAddSubject={handleAddSubject}
       />
     </div>
   );

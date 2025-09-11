@@ -13,6 +13,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { Button } from '@/components/ui/button';
 import { Menu, Home } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
+import { subjectColors } from '@/lib/data';
 
 export default function SubjectPage({ params }: { params: { id: string } }) {
   const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
@@ -20,6 +22,7 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
   const [userName, setUserName] = useState('');
   const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
+  const [isAddSubjectDialogOpen, setIsAddSubjectDialogOpen] = useState(false);
 
   const [selectedSubject, setSelectedSubject] = useState<Subject | undefined>(undefined);
 
@@ -27,6 +30,24 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
     const subject = subjects.find(s => s.id === params.id);
     setSelectedSubject(subject);
   }, [params.id, subjects]);
+
+  const handleAddSubject = (subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
+    const newSubject: Subject = {
+      ...subject,
+      id: `subject-${Date.now()}`,
+      progress: 0,
+      color: subjectColors[subjects.length % subjectColors.length],
+    };
+    setSubjects(prevSubjects => [...prevSubjects, newSubject]);
+  };
+  
+  const handleProgressChange = (subjectId: string, newProgress: number) => {
+    setSubjects(prevSubjects =>
+      prevSubjects.map(s =>
+        s.id === subjectId ? { ...s, progress: newProgress } : s
+      )
+    );
+  };
 
   if (!selectedSubject) {
     // You can show a loading state here
@@ -50,9 +71,10 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r border-white/10 h-[calc(90vh-1px)] top-[calc(5vh+1px)] rounded-l-xl">
+              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r-0 h-[calc(90vh-1px)] top-[calc(5vh+1px)] rounded-l-xl">
                 <SubjectsSidebar
                   subjects={subjects}
+                  onAddSubjectClick={() => setIsAddSubjectDialogOpen(true)}
                 />
               </SheetContent>
             </Sheet>
@@ -88,6 +110,7 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
                 setIsGenerating={setIsGenerating}
                 setGeneratedSchedule={setGeneratedSchedule}
                 isGenerating={isGenerating}
+                onProgressChange={handleProgressChange}
               />
             </main>
           </div>
@@ -97,6 +120,11 @@ export default function SubjectPage({ params }: { params: { id: string } }) {
         isOpen={!!generatedSchedule}
         setIsOpen={(isOpen) => !isOpen && setGeneratedSchedule(null)}
         schedule={generatedSchedule}
+      />
+      <AddSubjectDialog
+        isOpen={isAddSubjectDialogOpen}
+        setIsOpen={setIsAddSubjectDialogOpen}
+        onAddSubject={handleAddSubject}
       />
     </div>
   );
