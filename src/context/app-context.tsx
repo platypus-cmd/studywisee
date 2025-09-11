@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, ReactNode, useCallback } from 'react';
+import { createContext, useContext, useState, ReactNode, useCallback, useEffect } from 'react';
 import { 
   type Subject, 
   type Todo, 
@@ -32,6 +32,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [todos, setTodos] = useState<Todo[]>(initialTodos);
   const [events, setEvents] = useState<CalendarEvent[]>(initialEvents);
 
+  const updateSubjectProgress = useCallback((subjectId: string) => {
+    const subjectTodos = todos.filter(t => t.subjectId === subjectId);
+    if (subjectTodos.length === 0) {
+      setSubjects(prev => prev.map(s => s.id === subjectId ? { ...s, progress: 0 } : s));
+      return;
+    }
+    const completedTodos = subjectTodos.filter(t => t.completed).length;
+    const progress = (completedTodos / subjectTodos.length) * 100;
+    setSubjects(prev => prev.map(s => s.id === subjectId ? { ...s, progress } : s));
+  }, [todos]);
+
+  useEffect(() => {
+    subjects.forEach(subject => {
+      updateSubjectProgress(subject.id);
+    });
+  }, [todos, subjects, updateSubjectProgress]);
+
   const addSubject = useCallback((subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
     const newSubject: Subject = {
       ...subject,
@@ -45,6 +62,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const deleteSubject = useCallback((subjectId: string) => {
     setSubjects(prevSubjects => prevSubjects.filter(s => s.id !== subjectId));
+    setTodos(prevTodos => prevTodos.filter(t => t.subjectId !== subjectId)); // Also delete associated todos
   }, []);
 
   const updateSubject = useCallback((subjectId: string, updates: Partial<Omit<Subject, 'id'>>) => {

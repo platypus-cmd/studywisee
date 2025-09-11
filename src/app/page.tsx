@@ -167,6 +167,7 @@ export default function Home() {
         isOpen={isAddTodoDialogOpen}
         setIsOpen={setIsAddTodoDialogOpen}
         onAddTodo={handleAddTodoWithNotification}
+        subjectId="general"
       />
        <AddSubjectDialog
         isOpen={isAddSubjectDialogOpen}

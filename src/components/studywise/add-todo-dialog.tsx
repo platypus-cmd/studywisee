@@ -18,14 +18,15 @@ interface AddTodoDialogProps {
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
   onAddTodo: (todo: Omit<Todo, 'id' | 'completed'>) => void;
+  subjectId: string;
 }
 
-export function AddTodoDialog({ isOpen, setIsOpen, onAddTodo }: AddTodoDialogProps) {
+export function AddTodoDialog({ isOpen, setIsOpen, onAddTodo, subjectId }: AddTodoDialogProps) {
   const [task, setTask] = useState('');
 
   const handleSubmit = () => {
     if (task) {
-      onAddTodo({ task, subjectId: 'general' }); // Assign a default subjectId
+      onAddTodo({ task, subjectId });
       setIsOpen(false);
       setTask('');
     }

@@ -24,6 +24,11 @@ interface MainDashboardProps {
 }
 
 export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick, onDeleteEvent, completionPercentage }: MainDashboardProps) {
+  const generalTodos = todos.filter(todo => todo.subjectId === 'general');
+  const completedGeneralTodos = generalTodos.filter(todo => todo.completed).length;
+  const totalGeneralTodos = generalTodos.length;
+  const generalCompletionPercentage = totalGeneralTodos > 0 ? (completedGeneralTodos / totalGeneralTodos) * 100 : 0;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div className="space-y-8">
@@ -31,7 +36,7 @@ export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAdd
           <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
             <CardTitle className="flex items-center gap-3 text-2xl font-bold">
               <ListTodo className="text-primary" />
-              Daily To-Do List
+              General To-Do List
             </CardTitle>
             <Button variant="ghost" size="icon" onClick={onAddTodoClick} className="text-muted-foreground hover:text-primary">
               <PlusCircle className="h-6 w-6" />
@@ -41,11 +46,11 @@ export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAdd
             <div className="space-y-2">
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                     <span>Progress</span>
-                    <span>{Math.round(completionPercentage)}%</span>
+                    <span>{Math.round(generalCompletionPercentage)}%</span>
                 </div>
-                <Progress value={completionPercentage} className="h-2" indicatorClassName="bg-primary" />
+                <Progress value={generalCompletionPercentage} className="h-2" indicatorClassName="bg-primary" />
             </div>
-            <TodoList todos={todos} onTodoToggle={onTodoToggle} onDeleteTodo={onDeleteTodo} />
+            <TodoList todos={generalTodos} onTodoToggle={onTodoToggle} onDeleteTodo={onDeleteTodo} />
           </CardContent>
         </Card>
       </div>

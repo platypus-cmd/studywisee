@@ -12,6 +12,7 @@ import { type Subject } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Menu, PlusCircle, Trash2, Wand2 } from 'lucide-react';
 import Link from 'next/link';
+import { Progress } from '../ui/progress';
 
 interface SubjectsSidebarProps {
   subjects: Subject[];
@@ -37,29 +38,34 @@ export default function SubjectsSidebar({ subjects, onAddSubject, onDeleteSubjec
             <AccordionContent>
               <div className="space-y-2">
                 {subjects.map((subject) => (
-                  <div key={subject.id} className="flex items-center justify-between group">
-                    <SheetClose asChild>
-                      <Link href={`/subject/${subject.id}`} className="flex-1">
-                          <div className="flex items-center gap-3 p-2 rounded-md transition-colors hover:bg-white/5">
-                          <div className={cn('w-3 h-3 rounded-full', subject.color)} />
-                          <span className="font-medium text-foreground/90">{subject.name}</span>
-                          </div>
-                      </Link>
-                    </SheetClose>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 opacity-0 group-hover:opacity-100 text-red-500"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            onDeleteSubject(subject.id);
-                        }}
-                        >
-                        <Trash2 className="h-4 w-4" />
-                    </Button>
+                  <div key={subject.id} className="group">
+                    <div className="flex items-center justify-between">
+                      <SheetClose asChild>
+                        <Link href={`/subject/${subject.id}`} className="flex-1">
+                            <div className="flex items-center gap-3 p-2 rounded-md transition-colors hover:bg-white/5">
+                            <div className={cn('w-3 h-3 rounded-full', subject.color)} />
+                            <span className="font-medium text-foreground/90">{subject.name}</span>
+                            </div>
+                        </Link>
+                      </SheetClose>
+                      <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 opacity-0 group-hover:opacity-100 text-red-500"
+                          onClick={(e) => {
+                              e.stopPropagation();
+                              onDeleteSubject(subject.id);
+                          }}
+                          >
+                          <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    <div className="px-2 mt-1">
+                      <Progress value={subject.progress} className="h-1" indicatorClassName={subject.color} />
+                    </div>
                   </div>
                 ))}
-                 <Button variant="outline" className="w-full mt-2" onClick={onAddSubject}>
+                 <Button variant="outline" className="w-full mt-4" onClick={onAddSubject}>
                     <PlusCircle className="mr-2 h-4 w-4" />
                     Add Subject
                 </Button>
