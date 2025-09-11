@@ -4,9 +4,8 @@ import { useState, useEffect } from 'react';
 import { type Todo, type CalendarEvent, type Notification, type Subject } from '@/lib/data';
 import MainDashboard from '@/components/studywise/main-dashboard';
 import StudywiseHeader from '@/components/studywise/studywise-header';
-import { GenerateScheduleDialog } from '@/components/studywise/generate-schedule-dialog';
 import { ArchitecturalBackground } from '@/components/studywise/architectural-background';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Menu } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
@@ -33,16 +32,16 @@ export default function Home() {
   } = useAppContext();
   
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
   const [isAddSubjectDialogOpen, setIsAddSubjectDialogOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [userName, setUserName] = useState('');
+  const [isClient, setIsClient] = useState(false);
   
   useEffect(() => {
     // This will only run on the client, after initial hydration
+    setIsClient(true);
     setSelectedDate(new Date());
   }, []);
 
@@ -115,9 +114,6 @@ export default function Home() {
                     subjects={subjects}
                     onAddSubject={() => setIsAddSubjectDialogOpen(true)}
                     onDeleteSubject={deleteSubject}
-                    setIsGenerating={setIsGenerating}
-                    setGeneratedSchedule={setGeneratedSchedule}
-                    isGenerating={isGenerating}
                  />
               </SheetContent>
             </Sheet>
@@ -156,11 +152,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <GenerateScheduleDialog
-        isOpen={!!generatedSchedule}
-        setIsOpen={(isOpen) => !isOpen && setGeneratedSchedule(null)}
-        schedule={generatedSchedule}
-      />
       <AddEventDialog
         isOpen={isAddEventDialogOpen}
         setIsOpen={setIsAddEventDialogOpen}
