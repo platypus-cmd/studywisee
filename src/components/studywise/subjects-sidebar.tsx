@@ -33,7 +33,7 @@ export default function SubjectsSidebar({ subjects, onAddSubject, onDeleteSubjec
       <div className="p-4 space-y-4">
         <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
           <AccordionItem value="item-1">
-            <AccordionTrigger className="text-lg font-semibold text-primary">Subjects</AccordionTrigger>
+            <AccordionTrigger className="text-lg font-semibold">Subjects</AccordionTrigger>
             <AccordionContent>
               <div className="space-y-2">
                 {subjects.map((subject) => (
