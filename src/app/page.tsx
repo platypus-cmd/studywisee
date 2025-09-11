@@ -34,6 +34,7 @@ export default function Home() {
   
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [generatedSchedule, setGeneratedSchedule] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
   const [isAddSubjectDialogOpen, setIsAddSubjectDialogOpen] = useState(false);
@@ -114,6 +115,9 @@ export default function Home() {
                     subjects={subjects}
                     onAddSubject={() => setIsAddSubjectDialogOpen(true)}
                     onDeleteSubject={deleteSubject}
+                    setIsGenerating={setIsGenerating}
+                    setGeneratedSchedule={setGeneratedSchedule}
+                    isGenerating={isGenerating}
                  />
               </SheetContent>
             </Sheet>
