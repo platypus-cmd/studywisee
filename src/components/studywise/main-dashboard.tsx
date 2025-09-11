@@ -7,6 +7,7 @@ import TodoList from './todo-list';
 import { type Todo, type CalendarEvent } from '@/lib/data';
 import EventsView from './events-view';
 import { Button } from '../ui/button';
+import { Progress } from '@/components/ui/progress';
 
 interface MainDashboardProps {
   todos: Todo[];
@@ -19,9 +20,10 @@ interface MainDashboardProps {
   selectedDateEvents: CalendarEvent[];
   onAddEventClick: () => void;
   onDeleteEvent: (id: string) => void;
+  completionPercentage: number;
 }
 
-export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick, onDeleteEvent }: MainDashboardProps) {
+export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick, onDeleteEvent, completionPercentage }: MainDashboardProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div className="space-y-8">
@@ -35,7 +37,14 @@ export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAdd
               <PlusCircle className="h-6 w-6" />
             </Button>
           </CardHeader>
-          <CardContent className="p-0">
+          <CardContent className="p-0 space-y-4">
+            <div className="space-y-2">
+                <div className="flex justify-between items-center text-sm text-muted-foreground">
+                    <span>Progress</span>
+                    <span>{Math.round(completionPercentage)}%</span>
+                </div>
+                <Progress value={completionPercentage} className="h-2" indicatorClassName="bg-primary" />
+            </div>
             <TodoList todos={todos} onTodoToggle={onTodoToggle} onDeleteTodo={onDeleteTodo} />
           </CardContent>
         </Card>

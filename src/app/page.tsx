@@ -96,6 +96,10 @@ export default function Home() {
     selectedDate && event.date.toDateString() === selectedDate.toDateString()
   );
 
+  const completedTodos = todos.filter(todo => todo.completed).length;
+  const totalTodos = todos.length;
+  const completionPercentage = totalTodos > 0 ? (completedTodos / totalTodos) * 100 : 0;
+
   return (
     <div className="min-h-screen w-full bg-background flex flex-col items-center justify-center p-4 relative overflow-hidden">
       <ArchitecturalBackground />
@@ -147,6 +151,7 @@ export default function Home() {
                   selectedDateEvents={selectedDateEvents}
                   onAddEventClick={openAddEventDialog}
                   onDeleteEvent={deleteEvent}
+                  completionPercentage={completionPercentage}
                 />
             </main>
           </div>
