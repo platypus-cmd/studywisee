@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -138,7 +139,7 @@ export default function AiTimetablePage() {
                                             id="new-subject-name"
                                             value={newSubjectName}
                                             onChange={(e) => setNewSubjectName(e.target.value)}
-                                            placeholder="New Subject Name"
+                                            placeholder="Add subjects"
                                             className="bg-input"
                                         />
                                     </div>
