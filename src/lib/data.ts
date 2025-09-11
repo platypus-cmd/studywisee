@@ -43,21 +43,14 @@ export const initialSubjects: Subject[] = [];
 export const initialTodos: Todo[] = [];
 
 const today = new Date();
-export const initialEvents: CalendarEvent[] = [
-    { 
-        id: 'evt1',
-        date: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5), 
-        title: 'Quantum Physics Mid-term', 
-        color: 'bg-teal-500'
-    },
-];
+export const initialEvents: CalendarEvent[] = [];
 
 export const initialNotifications: Notification[] = [];
 
 export const weeklySchedule = [
     { day: 'Mon', events: [{ time: '10am', title: 'Quantum Lecture', color: 'bg-teal-500' }, { time: '2pm', title: 'Study: O-Chem', color: 'bg-purple-500'}] },
     { day: 'Tue', events: [{ time: '11am', title: 'ML Office Hours', color: 'bg-orange-500' }] },
-    { day: 'Wed', events: [{ time: '9am', title: 'Quantum Lab', color: 'bg-teal-500' }, { time: '4pm', title: 'Read: Metaphysics', color: 'bg-blue-500'}] },
+    { day: 'Wed', events: [{ time: '9am', title: 'Quantum Lab', color: 'bg-teal-500' }, { time: '4pm', title: 'Read: Metaphysysics', color: 'bg-blue-500'}] },
     { day: 'Thu', events: [{ time: '1pm', title: 'O-Chem Review', color: 'bg-purple-500' }] },
     { day: 'Fri', events: [{ time: '10am', title: 'Quantum Lecture', color: 'bg-teal-500' }, { time: '3pm', title: 'ML Project Work', color: 'bg-orange-500' }] },
     { day: 'Sat', events: [] },
