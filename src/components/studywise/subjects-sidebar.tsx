@@ -7,6 +7,8 @@ import {
   Sheet,
   SheetContent,
   SheetClose,
+  SheetHeader,
+  SheetTitle,
 } from '@/components/ui/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAppContext } from '@/context/app-context';
@@ -25,8 +27,8 @@ export default function SubjectsSidebar() {
 
   const content = (
     <div className="h-full flex flex-col">
-       <div className="p-4 border-b border-white/10 flex items-center justify-between">
-          <h2 className="text-lg font-bold">Menu</h2>
+       <SheetHeader className="p-4 border-b border-white/10 flex flex-row items-center justify-between">
+          <SheetTitle className="text-lg font-bold">Menu</SheetTitle>
           {isMobile && (
             <SheetClose asChild>
               <Button variant="ghost" size="icon">
@@ -34,7 +36,7 @@ export default function SubjectsSidebar() {
               </Button>
             </SheetClose>
           )}
-        </div>
+        </SheetHeader>
 
       <div className="flex-1 overflow-y-auto p-4">
         <Collapsible open={isSubjectsOpen} onOpenChange={setIsSubjectsOpen}>
