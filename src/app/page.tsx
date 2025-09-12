@@ -36,7 +36,6 @@ export default function Home() {
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
-  const [userName, setUserName] = useState('');
   const [isClient, setIsClient] = useState(false);
   
   useEffect(() => {
@@ -170,8 +169,6 @@ export default function Home() {
             <StudywiseHeader 
               notifications={notifications} 
               setNotifications={setNotifications} 
-              userName={userName}
-              onUserNameChange={setUserName}
             />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 <MainDashboard 

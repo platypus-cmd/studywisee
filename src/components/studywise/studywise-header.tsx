@@ -1,7 +1,8 @@
 
 'use client';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useState } from 'react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Bell, BookOpenCheck, User, Menu } from 'lucide-react';
@@ -15,12 +16,11 @@ import { Input } from '../ui/input';
 interface StudywiseHeaderProps {
   notifications: Notification[];
   setNotifications: Dispatch<SetStateAction<Notification[]>>;
-  userName: string;
-  onUserNameChange: (name: string) => void;
 }
 
-export default function StudywiseHeader({ notifications, setNotifications, userName, onUserNameChange }: StudywiseHeaderProps) {
+export default function StudywiseHeader({ notifications, setNotifications }: StudywiseHeaderProps) {
     const { toggleSidebar } = useAppContext();
+    const [userName, setUserName] = useState('');
   return (
     <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-card/20">
       <div className="flex items-center gap-3">
@@ -31,12 +31,12 @@ export default function StudywiseHeader({ notifications, setNotifications, userN
         <h1 className="text-xl font-bold text-foreground">StudyWise</h1>
       </div>
       <div className="hidden md:flex items-center gap-2">
-        <span className="text-lg font-medium text-foreground">Welcome{userName ? `,` : '!'}</span>
+        <span className="text-lg font-medium text-foreground">Welcome{userName ? `, ${userName}` : '!'}</span>
          <Input
             type="text"
             placeholder="Enter your name"
             value={userName}
-            onChange={(e) => onUserNameChange(e.target.value)}
+            onChange={(e) => setUserName(e.target.value)}
             className="w-48 bg-transparent border-0 text-lg font-medium p-0 h-auto focus:ring-0 text-primary"
         />
       </div>
@@ -45,6 +45,7 @@ export default function StudywiseHeader({ notifications, setNotifications, userN
           <PopoverTrigger asChild>
             <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground hover:bg-white/10 rounded-full">
               <Bell className="h-5 w-5" />
+              {notifications.filter(n => !n.read).length > 0 && <span className="absolute top-2 right-2.5 block h-2 w-2 rounded-full bg-primary ring-2 ring-background" />}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-80 bg-card/80 backdrop-blur-2xl border-white/10 mr-4">
