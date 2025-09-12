@@ -29,6 +29,13 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
             <Menu className="h-5 w-5" />
         </Button>
 
+        <div className="items-center gap-3 flex">
+            <BookOpenCheck className="w-7 h-7 text-primary" />
+            <h1 className="text-lg md:text-xl font-bold text-foreground">StudyWise</h1>
+        </div>
+        
+        <Separator orientation="vertical" className="h-8 hidden md:block" />
+        
         <div className="flex items-center gap-2">
             <span className="text-base md:text-lg font-medium text-foreground">Welcome{userName ? `, ${userName}` : '!'}</span>
             <Input
@@ -39,21 +46,10 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
                 className="w-32 md:w-48 bg-transparent border-0 text-base md:text-lg font-medium p-0 h-auto focus:ring-0 text-primary"
             />
         </div>
-        
-        <Separator orientation="vertical" className="h-8 hidden md:block" />
-
-        <div className="items-center gap-3 hidden md:flex">
-            <BookOpenCheck className="w-7 h-7 text-primary" />
-            <h1 className="text-lg md:text-xl font-bold text-foreground">StudyWise</h1>
-        </div>
       </div>
 
 
-      <div className="flex items-center gap-2 md:gap-4 ml-auto">
-        <div className="items-center gap-3 flex md:hidden">
-            <BookOpenCheck className="w-7 h-7 text-primary" />
-            <h1 className="text-lg md:text-xl font-bold text-foreground">StudyWise</h1>
-        </div>
+      <div className="flex items-center gap-2 md:gap-4">
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground hover:bg-white/10 rounded-full">
@@ -74,6 +70,7 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
     </header>
   );
 }
+
 
 
 
