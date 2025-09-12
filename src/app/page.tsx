@@ -150,7 +150,7 @@ export default function Home() {
   return (
     <div className="min-h-screen w-full bg-background flex flex-col items-center justify-center p-0 md:p-4 relative overflow-hidden">
       <ArchitecturalBackground />
-      <div className="w-full h-full md:h-auto md:max-h-[90vh] md:min-h-[700px] z-10 bg-card/50 backdrop-blur-2xl border border-white/10 rounded-none md:rounded-xl shadow-2xl shadow-primary/10 flex flex-col">
+      <div className="w-full h-full md:h-auto md:max-h-[95vh] md:min-h-[700px] z-10 bg-card/50 backdrop-blur-2xl border border-white/10 rounded-none md:rounded-xl shadow-2xl shadow-primary/10 flex flex-col">
         {/* Browser Chrome */}
         <div className="flex-shrink-0 px-4 py-3 border-b border-white/10 hidden md:flex items-center justify-start">
           <div className="flex items-center gap-2">
