@@ -30,7 +30,7 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
         </Button>
         
         <div className="flex items-center gap-2">
-            <span className="text-lg font-medium text-foreground">Welcome{userName ? `, ${userName}` : '!'}</span>
+            <span className="text-lg font-medium text-foreground">Welcome!</span>
             <Input
                 type="text"
                 placeholder="Enter name"
@@ -63,3 +63,4 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
     </header>
   );
 }
+
