@@ -169,11 +169,8 @@ export default function Home() {
         <div className="flex flex-1 overflow-hidden">
           <SubjectsSidebar />
           <div className="flex-1 flex flex-col overflow-hidden">
-            <StudywiseHeader 
-              notifications={notifications} 
-              setNotifications={setNotifications} 
-            />
-            <AppHeader />
+            <AppHeader notifications={notifications} setNotifications={setNotifications} />
+            <StudywiseHeader />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 <MainDashboard 
                   todos={generalTodos} 
