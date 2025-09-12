@@ -233,7 +233,6 @@ export default function AiTimetablePage() {
                                             <TableHead>Subject</TableHead>
                                             <TableHead>Topic</TableHead>
                                             <TableHead className="w-[100px]">Hours</TableHead>
-                                            <TableHead>Notes</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -260,13 +259,6 @@ export default function AiTimetablePage() {
                                                     onChange={(e) => handleTimetableChange(index, 'hours', e.target.value)}
                                                     className="bg-transparent border-0"
                                                     placeholder="e.g. 2"
-                                                  />
-                                                </TableCell>
-                                                <TableCell>
-                                                  <Input 
-                                                    value={entry.notes || ''} 
-                                                    onChange={(e) => handleTimetableChange(index, 'notes', e.target.value)}
-                                                    className="bg-transparent border-0"
                                                   />
                                                 </TableCell>
                                             </TableRow>
