@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { Menu, PlusCircle, Trash2, Wand2 } from 'lucide-react';
 import Link from 'next/link';
 import { useIsMobile } from '@/hooks/use-mobile';
+import React from 'react';
 
 interface SubjectsSidebarProps {
   subjects: Subject[];
@@ -22,7 +23,13 @@ interface SubjectsSidebarProps {
 
 export default function SubjectsSidebar({ subjects, onAddSubject, onDeleteSubject }: SubjectsSidebarProps) {
   const isMobile = useIsMobile();
-  const CloseWrapper = isMobile ? SheetClose : ({ children }: { children: React.ReactNode }) => <>{children}</>;
+  
+  const CloseWrapper = React.useMemo(() => {
+    if (isMobile === undefined) {
+      return ({ children }: { children: React.ReactNode }) => <>{children}</>;
+    }
+    return isMobile ? SheetClose : ({ children }: { children: React.ReactNode }) => <>{children}</>;
+  }, [isMobile]);
   
   return (
     <div className="h-full flex flex-col">
