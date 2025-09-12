@@ -7,7 +7,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { SheetClose } from '@/components/ui/sheet';
 import { type Subject } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Menu, PlusCircle, Trash2, Wand2 } from 'lucide-react';
@@ -26,14 +26,14 @@ export default function SubjectsSidebar({ subjects, onAddSubject, onDeleteSubjec
   
   return (
     <div className="h-full flex flex-col">
-       <SheetHeader className="p-4 border-b border-white/10 flex-row items-center justify-start gap-4 md:hidden">
-          <SheetClose asChild>
+       <div className="p-4 border-b border-white/10 flex-row items-center justify-start gap-4 md:hidden">
+          <CloseWrapper>
             <Button variant="ghost" size="icon">
               <Menu className="h-5 w-5" />
             </Button>
-          </SheetClose>
-          <SheetTitle className="text-xl font-bold">Menu</SheetTitle>
-        </SheetHeader>
+          </CloseWrapper>
+          <h2 className="text-xl font-bold inline-block">Menu</h2>
+        </div>
         <div className="hidden md:flex p-4 border-b border-white/10 items-center justify-start gap-4">
              <h2 className="text-xl font-bold">Menu</h2>
         </div>
