@@ -11,7 +11,6 @@ import { Menu } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 import { Input } from '@/components/ui/input';
-import { formatDistanceToNow, isFuture, isToday } from 'date-fns';
 import { useAppContext } from '@/context/app-context';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
@@ -43,42 +42,7 @@ export default function Home() {
     // This will only run on the client, after initial hydration
     setIsClient(true);
     setSelectedDate(new Date());
-
-    const newNotifications: Notification[] = [];
-    
-    // Generate notifications for upcoming events
-    events.forEach(event => {
-      if (isToday(event.date) || isFuture(event.date)) {
-        const timeToEvent = formatDistanceToNow(event.date, { addSuffix: true });
-        newNotifications.push({
-          id: `notif-evt-${event.id}`,
-          message: `Event "${event.title}" is ${timeToEvent}.`,
-          time: 'Just now',
-          type: 'event',
-          read: false,
-        });
-      }
-    });
-
-    // Generate notification for pending tasks
-    const pendingTodos = todos.filter(todo => !todo.completed).length;
-    if (pendingTodos > 0) {
-      newNotifications.push({
-        id: `notif-tasks-${Date.now()}`,
-        message: `You have ${pendingTodos} pending task${pendingTodos > 1 ? 's' : ''}.`,
-        time: 'Just now',
-        type: 'task',
-        read: false,
-      });
-    }
-
-    setNotifications(prev => {
-        const existingIds = new Set(prev.map(n => n.id));
-        const filteredNew = newNotifications.filter(n => !existingIds.has(n.id));
-        return [...filteredNew, ...prev];
-    });
-
-  }, [events, todos]);
+  }, []);
 
   const handleAddTodoWithNotification = (todo: Omit<Todo, 'id' | 'completed'>) => {
     const newTodo = addTodo(todo);
@@ -103,11 +67,9 @@ export default function Home() {
 
   const handleAddEventWithNotification = (event: Omit<CalendarEvent, 'id'>) => {
     const newEvent = addEvent(event);
-
-    const timeToEvent = formatDistanceToNow(newEvent.date, { addSuffix: true });
     const newNotification: Notification = {
       id: `notif-evt-${newEvent.id}`,
-      message: `New event: "${newEvent.title}" is ${timeToEvent}.`,
+      message: `New event: "${newEvent.title}"`,
       time: 'Just now',
       type: 'event',
       read: false,
