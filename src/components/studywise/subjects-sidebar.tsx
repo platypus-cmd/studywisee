@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Book, PlusCircle, Trash2, Wand2, ChevronDown, X } from 'lucide-react';
@@ -34,8 +35,8 @@ export default function SubjectsSidebar() {
   };
 
   const SidebarHeader = () => (
-    <SheetHeader className="p-4 border-b border-white/10 flex-row items-center justify-between">
-      <SheetTitle className="text-lg font-bold">Menu</SheetTitle>
+    <div className="p-4 border-b border-white/10 flex-row items-center justify-between">
+      <h2 className="text-lg font-bold">Menu</h2>
       {isMobile && (
         <SheetClose asChild>
           <Button variant="ghost" size="icon">
@@ -43,7 +44,7 @@ export default function SubjectsSidebar() {
           </Button>
         </SheetClose>
       )}
-    </SheetHeader>
+    </div>
   );
 
   const content = (
@@ -123,13 +124,20 @@ export default function SubjectsSidebar() {
       </div>
   );
 
-  if (isMobile === undefined) return null;
+  if (isMobile === undefined) return <aside className="w-80 border-r border-white/10 hidden md:flex flex-col"><div className="p-4 border-b border-white/10"><h2 className="text-lg font-bold">Menu</h2></div></aside>;
 
   if (isMobile) {
     return (
       <Sheet open={isSidebarOpen} onOpenChange={setSidebarOpen}>
         <SheetContent side="left" className="p-0 w-80 bg-card/95 backdrop-blur-xl border-r-white/10 flex flex-col">
-          <SidebarHeader />
+          <SheetHeader className="p-4 border-b border-white/10 flex-row items-center justify-between">
+            <SheetTitle className="text-lg font-bold">Menu</SheetTitle>
+            <SheetClose asChild>
+              <Button variant="ghost" size="icon">
+                <X className="h-5 w-5" />
+              </Button>
+            </SheetClose>
+          </SheetHeader>
           {content}
         </SheetContent>
       </Sheet>
@@ -138,7 +146,7 @@ export default function SubjectsSidebar() {
 
   return (
     <aside className="w-80 border-r border-white/10 hidden md:flex flex-col">
-       <SidebarHeader />
+       <div className="p-4 border-b border-white/10"><h2 className="text-lg font-bold">Menu</h2></div>
        {content}
     </aside>
   );
