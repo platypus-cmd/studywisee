@@ -9,7 +9,7 @@ export default function StudywiseHeader() {
   return (
     <header className="flex-shrink-0 flex items-center justify-center p-4 flex-wrap gap-4">
       <div className="flex items-center gap-3 p-4 rounded-lg bg-card/50 border border-white/10">
-            <h2 className="text-2xl font-bold">
+            <h2 className="text-xl font-bold">
                 <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                     Welcome!
                 </span>
