@@ -17,9 +17,10 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { useState } from 'react';
 import { SheetClose } from '../ui/sheet';
 import { Separator } from '../ui/separator';
+import { Progress } from '../ui/progress';
 
 export default function SubjectsSidebar() {
-  const { subjects, deleteSubject, onAddSubjectClick, isSidebarOpen, setSidebarOpen } = useAppContext();
+  const { subjects, todos, deleteSubject, onAddSubjectClick, isSidebarOpen, setSidebarOpen } = useAppContext();
   const isMobile = useIsMobile();
   const pathname = usePathname();
   const [isSubjectsOpen, setIsSubjectsOpen] = useState(true);
@@ -53,34 +54,46 @@ export default function SubjectsSidebar() {
               <ChevronDown className={cn("h-5 w-5 transition-transform", isSubjectsOpen && "rotate-180")} />
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-2 space-y-2">
-                <nav className="space-y-2">
-                {subjects.map(subject => (
-                  <div key={subject.id} className="flex items-center group">
-                    <CloseWrapper>
-                      <Link href={`/subject/${subject.id}`} passHref className='flex-1'>
-                          <Button
-                          variant={pathname === `/subject/${subject.id}` ? "secondary" : "ghost"}
-                          className="w-full justify-start gap-3"
-                          >
-                          <div className={cn("w-3 h-3 rounded-full", subject.color)} />
-                          <span className="flex-1 truncate text-left">{subject.name}</span>
-                          </Button>
-                      </Link>
-                    </CloseWrapper>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-7 w-7 text-muted-foreground opacity-0 group-hover:opacity-100"
-                        onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        deleteSubject(subject.id);
-                        }}
-                    >
-                        <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                ))}
+                <nav className="space-y-4">
+                {subjects.map(subject => {
+                  const subjectTodos = todos.filter(todo => todo.subjectId === subject.id);
+                  const completedTodos = subjectTodos.filter(todo => todo.completed).length;
+                  const totalTodos = subjectTodos.length;
+                  const completionPercentage = totalTodos > 0 ? (completedTodos / totalTodos) * 100 : 0;
+                  
+                  return (
+                    <div key={subject.id} className="space-y-2">
+                      <div className="flex items-center group">
+                        <CloseWrapper>
+                          <Link href={`/subject/${subject.id}`} passHref className='flex-1'>
+                              <Button
+                              variant={pathname === `/subject/${subject.id}` ? "secondary" : "ghost"}
+                              className="w-full justify-start gap-3"
+                              >
+                              <div className={cn("w-3 h-3 rounded-full", subject.color)} />
+                              <span className="flex-1 truncate text-left">{subject.name}</span>
+                              </Button>
+                          </Link>
+                        </CloseWrapper>
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 text-muted-foreground opacity-0 group-hover:opacity-100"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              deleteSubject(subject.id);
+                            }}
+                        >
+                            <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <div className="px-4">
+                        <Progress value={completionPercentage} className="h-1" indicatorClassName={subject.color} />
+                      </div>
+                    </div>
+                  )
+                })}
                 </nav>
                 <Button variant="outline" className="w-full" onClick={onAddSubjectClick}>
                     <PlusCircle className="mr-2 h-4 w-4" />
