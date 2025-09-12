@@ -61,10 +61,12 @@ export default function SubjectsSidebar({ subjects, onAddSubject, onDeleteSubjec
                     </div>
                   </div>
                 ))}
-                 <Button variant="outline" className="w-full mt-4" onClick={onAddSubject}>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Add Subject
-                </Button>
+                 <SheetClose asChild>
+                    <Button variant="outline" className="w-full mt-4" onClick={onAddSubject}>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Add Subject
+                    </Button>
+                 </SheetClose>
               </div>
             </AccordionContent>
           </AccordionItem>
