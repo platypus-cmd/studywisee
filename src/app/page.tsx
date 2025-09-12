@@ -163,7 +163,7 @@ export default function Home() {
           </div>
         </div>
         
-        <AppHeader />
+        
 
         {/* App Content */}
         <div className="flex flex-1 overflow-hidden">
@@ -173,6 +173,7 @@ export default function Home() {
               notifications={notifications} 
               setNotifications={setNotifications} 
             />
+            <AppHeader />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 <MainDashboard 
                   todos={generalTodos} 

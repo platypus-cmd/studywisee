@@ -23,7 +23,7 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
     const { toggleSidebar } = useAppContext();
     const [userName, setUserName] = useState('');
   return (
-    <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-card/20 flex-wrap gap-4">
+    <header className="flex-shrink-0 flex items-center justify-between p-4 flex-wrap gap-4">
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
             <Menu className="h-5 w-5" />
@@ -63,4 +63,5 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
     </header>
   );
 }
+
 
