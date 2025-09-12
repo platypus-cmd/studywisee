@@ -45,7 +45,7 @@ export default function SubjectsSidebar() {
           </div>
         </SheetHeader>
 
-      <div className="flex-1 overflow-y-auto p-4">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4">
         <Collapsible open={isSubjectsOpen} onOpenChange={setIsSubjectsOpen}>
             <CollapsibleTrigger className="w-full flex items-center justify-between font-bold text-lg">
               Subjects
@@ -87,18 +87,17 @@ export default function SubjectsSidebar() {
                 </Button>
             </CollapsibleContent>
         </Collapsible>
-      </div>
-
-      <div className="p-4 border-t border-white/10 space-y-2">
+        
         <CloseWrapper>
             <Link href="/ai-timetable" passHref>
-                <Button variant="ghost" className="w-full">
+                <Button variant="ghost" className="w-full justify-start font-bold text-lg">
                     <Wand2 className="mr-2" />
                     AI Timetable
                 </Button>
             </Link>
         </CloseWrapper>
       </div>
+
     </div>
   );
 
