@@ -11,7 +11,7 @@ import { Menu } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 import { Input } from '@/components/ui/input';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow, isFuture, isToday } from 'date-fns';
 import { useAppContext } from '@/context/app-context';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
@@ -43,12 +43,47 @@ export default function Home() {
     // This will only run on the client, after initial hydration
     setIsClient(true);
     setSelectedDate(new Date());
-  }, []);
+
+    const newNotifications: Notification[] = [];
+    
+    // Generate notifications for upcoming events
+    events.forEach(event => {
+      if (isToday(event.date) || isFuture(event.date)) {
+        const timeToEvent = formatDistanceToNow(event.date, { addSuffix: true });
+        newNotifications.push({
+          id: `notif-evt-${event.id}`,
+          message: `Event "${event.title}" is ${timeToEvent}.`,
+          time: 'Just now',
+          type: 'event',
+          read: false,
+        });
+      }
+    });
+
+    // Generate notification for pending tasks
+    const pendingTodos = todos.filter(todo => !todo.completed).length;
+    if (pendingTodos > 0) {
+      newNotifications.push({
+        id: `notif-tasks-${Date.now()}`,
+        message: `You have ${pendingTodos} pending task${pendingTodos > 1 ? 's' : ''}.`,
+        time: 'Just now',
+        type: 'task',
+        read: false,
+      });
+    }
+
+    setNotifications(prev => {
+        const existingIds = new Set(prev.map(n => n.id));
+        const filteredNew = newNotifications.filter(n => !existingIds.has(n.id));
+        return [...filteredNew, ...prev];
+    });
+
+  }, [events, todos]);
 
   const handleAddTodoWithNotification = (todo: Omit<Todo, 'id' | 'completed'>) => {
     const newTodo = addTodo(todo);
     const newNotification: Notification = {
-      id: `notif-${Date.now()}`,
+      id: `notif-task-${newTodo.id}`,
       message: `New task added: "${newTodo.task}"`,
       time: 'Just now',
       type: 'task',
@@ -71,7 +106,7 @@ export default function Home() {
 
     const timeToEvent = formatDistanceToNow(newEvent.date, { addSuffix: true });
     const newNotification: Notification = {
-      id: `notif-${Date.now()}`,
+      id: `notif-evt-${newEvent.id}`,
       message: `New event: "${newEvent.title}" is ${timeToEvent}.`,
       time: 'Just now',
       type: 'event',
@@ -83,7 +118,7 @@ export default function Home() {
   const handleAddSubjectWithNotification = (subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
     const newSubject = addSubject(subject);
     const newNotification: Notification = {
-      id: `notif-${Date.now()}`,
+      id: `notif-subj-${newSubject.id}`,
       message: `New subject added: "${newSubject.name}"`,
       time: 'Just now',
       type: 'task', // Or a new type 'subject'
@@ -96,8 +131,9 @@ export default function Home() {
     selectedDate && event.date.toDateString() === selectedDate.toDateString()
   );
 
-  const completedTodos = todos.filter(todo => todo.completed).length;
-  const totalTodos = todos.length;
+  const generalTodos = todos.filter(todo => todo.subjectId === 'general');
+  const completedTodos = generalTodos.filter(todo => todo.completed).length;
+  const totalTodos = generalTodos.length;
   const completionPercentage = totalTodos > 0 ? (completedTodos / totalTodos) * 100 : 0;
 
   return (
@@ -109,7 +145,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" className="md:hidden">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -137,11 +173,18 @@ export default function Home() {
 
         {/* App Content */}
         <div className="flex flex-1 overflow-hidden">
+           <div className="hidden md:block md:w-72">
+             <SubjectsSidebar 
+                subjects={subjects}
+                onAddSubject={() => setIsAddSubjectDialogOpen(true)}
+                onDeleteSubject={deleteSubject}
+             />
+           </div>
           <div className="flex-1 flex flex-col overflow-hidden">
             <StudywiseHeader notifications={notifications} setNotifications={setNotifications} />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 <MainDashboard 
-                  todos={todos} 
+                  todos={generalTodos} 
                   onTodoToggle={toggleTodo}
                   onDeleteTodo={deleteTodo}
                   onAddTodoClick={() => setIsAddTodoDialogOpen(true)}
@@ -177,5 +220,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
