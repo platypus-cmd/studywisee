@@ -11,6 +11,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import type { Notification } from '@/lib/data';
 import { useAppContext } from '@/context/app-context';
 import { Input } from '../ui/input';
+import { Separator } from '../ui/separator';
 
 
 interface StudywiseHeaderProps {
@@ -23,7 +24,17 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
     const [userName, setUserName] = useState('');
   return (
     <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-card/20 flex-wrap gap-4">
-      <div className="flex items-center gap-2 order-2 md:order-1">
+       <div className="flex items-center gap-3">
+        <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
+            <Menu className="h-5 w-5" />
+        </Button>
+        <BookOpenCheck className="w-7 h-7 text-primary" />
+        <h1 className="text-lg md:text-xl font-bold text-foreground">StudyWise</h1>
+      </div>
+      
+      <Separator orientation="vertical" className="h-8 hidden md:block" />
+
+      <div className="flex items-center gap-2">
         <span className="text-base md:text-lg font-medium text-foreground">Welcome{userName ? `, ${userName}` : '!'}</span>
          <Input
             type="text"
@@ -33,14 +44,8 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
             className="w-32 md:w-48 bg-transparent border-0 text-base md:text-lg font-medium p-0 h-auto focus:ring-0 text-primary"
         />
       </div>
-      <div className="flex items-center gap-3 order-1 md:order-2">
-        <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
-            <Menu className="h-5 w-5" />
-        </Button>
-        <BookOpenCheck className="w-7 h-7 text-primary" />
-        <h1 className="text-lg md:text-xl font-bold text-foreground">StudyWise</h1>
-      </div>
-      <div className="flex items-center gap-2 md:gap-4 order-3">
+
+      <div className="flex items-center gap-2 md:gap-4 ml-auto">
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground hover:bg-white/10 rounded-full">
@@ -61,4 +66,5 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
     </header>
   );
 }
+
 
