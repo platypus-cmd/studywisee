@@ -9,15 +9,17 @@ import NotificationPanel from './notification-panel';
 import type { Dispatch, SetStateAction } from 'react';
 import type { Notification } from '@/lib/data';
 import { useAppContext } from '@/context/app-context';
+import { Input } from '../ui/input';
 
 
 interface StudywiseHeaderProps {
   notifications: Notification[];
   setNotifications: Dispatch<SetStateAction<Notification[]>>;
   userName: string;
+  onUserNameChange: (name: string) => void;
 }
 
-export default function StudywiseHeader({ notifications, setNotifications, userName }: StudywiseHeaderProps) {
+export default function StudywiseHeader({ notifications, setNotifications, userName, onUserNameChange }: StudywiseHeaderProps) {
     const { toggleSidebar } = useAppContext();
   return (
     <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-card/20">
@@ -29,7 +31,14 @@ export default function StudywiseHeader({ notifications, setNotifications, userN
         <h1 className="text-xl font-bold text-foreground">StudyWise</h1>
       </div>
       <div className="hidden md:flex items-center gap-2">
-        <span className="text-lg font-medium text-foreground">Welcome{userName ? `, ${userName}` : '!'}</span>
+        <span className="text-lg font-medium text-foreground">Welcome{userName ? `,` : '!'}</span>
+         <Input
+            type="text"
+            placeholder="Enter your name"
+            value={userName}
+            onChange={(e) => onUserNameChange(e.target.value)}
+            className="w-48 bg-transparent border-0 text-lg font-medium p-0 h-auto focus:ring-0 text-primary"
+        />
       </div>
       <div className="flex items-center gap-4">
         <Popover>
