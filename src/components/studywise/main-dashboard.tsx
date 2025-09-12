@@ -31,7 +31,7 @@ export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAdd
           <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
             <CardTitle className="flex items-center gap-3 text-2xl font-bold">
               <ListTodo className="text-primary" />
-              General To-Do List
+              To Do list
             </CardTitle>
             <Button variant="ghost" size="icon" onClick={onAddTodoClick} className="text-muted-foreground hover:text-primary">
               <PlusCircle className="h-6 w-6" />
@@ -69,5 +69,3 @@ export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAdd
     </div>
   );
 }
-
-    
