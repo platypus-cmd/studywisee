@@ -33,21 +33,20 @@ export default function SubjectsSidebar() {
       return <>{children}</>
   };
 
-  const content = (
-    <div className="h-full flex flex-col">
-       <SheetHeader className="p-4 border-b border-white/10">
-          <div className="flex items-center justify-between">
-            <SheetTitle className="text-lg font-bold">Menu</SheetTitle>
-            {isMobile && (
-              <SheetClose asChild>
-                <Button variant="ghost" size="icon">
-                  <X className="h-5 w-5" />
-                </Button>
-              </SheetClose>
-            )}
-          </div>
-        </SheetHeader>
+  const SidebarHeader = () => (
+    <SheetHeader className="p-4 border-b border-white/10 flex-row items-center justify-between">
+      <SheetTitle className="text-lg font-bold">Menu</SheetTitle>
+      {isMobile && (
+        <SheetClose asChild>
+          <Button variant="ghost" size="icon">
+            <X className="h-5 w-5" />
+          </Button>
+        </SheetClose>
+      )}
+    </SheetHeader>
+  );
 
+  const content = (
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         <Collapsible open={isSubjectsOpen} onOpenChange={setIsSubjectsOpen}>
             <CollapsibleTrigger className="w-full flex items-center justify-between font-bold text-lg">
@@ -122,8 +121,6 @@ export default function SubjectsSidebar() {
             </CollapsibleContent>
         </Collapsible>
       </div>
-
-    </div>
   );
 
   if (isMobile === undefined) return null;
@@ -131,7 +128,8 @@ export default function SubjectsSidebar() {
   if (isMobile) {
     return (
       <Sheet open={isSidebarOpen} onOpenChange={setSidebarOpen}>
-        <SheetContent side="left" className="p-0 w-80 bg-card/95 backdrop-blur-xl border-r-white/10">
+        <SheetContent side="left" className="p-0 w-80 bg-card/95 backdrop-blur-xl border-r-white/10 flex flex-col">
+          <SidebarHeader />
           {content}
         </SheetContent>
       </Sheet>
@@ -139,8 +137,9 @@ export default function SubjectsSidebar() {
   }
 
   return (
-    <aside className="w-80 border-r border-white/10 hidden md:block">
-      {content}
+    <aside className="w-80 border-r border-white/10 hidden md:flex flex-col">
+       <SidebarHeader />
+       {content}
     </aside>
   );
 }
