@@ -26,7 +26,7 @@ export function AddTodoDialog({ isOpen, setIsOpen, onAddTodo, subjectId }: AddTo
 
   const handleSubmit = () => {
     if (task) {
-      onAddTodo({ task, subjectId: 'general' });
+      onAddTodo({ task, subjectId });
       setIsOpen(false);
       setTask('');
     }
