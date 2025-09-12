@@ -13,11 +13,11 @@ import {z} from 'genkit';
 const SubjectSchema = z.object({
   name: z.string().describe('The name of the subject.'),
   syllabus: z.string().describe('The syllabus or topics for the subject.'),
+  deadline: z.string().describe('The deadline for this subject, in ISO 8601 format.'),
 });
 
 const GenerateTimetableInputSchema = z.object({
   subjects: z.array(SubjectSchema).describe('A list of subjects to include in the timetable.'),
-  deadline: z.string().describe('The deadline for completing the study plan, in ISO 8601 format.'),
   currentDate: z.string().describe("Today's date in ISO 8601 format, to be used as the start date for the plan."),
 });
 export type GenerateTimetableInput = z.infer<typeof GenerateTimetableInputSchema>;
@@ -46,21 +46,23 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateTimetableOutputSchema},
   prompt: `You are an expert academic advisor. Your task is to create a detailed, day-by-day study timetable for a student.
 
-You will be given a list of subjects, their corresponding syllabi, and a final deadline.
-Your goal is to distribute the topics for each subject evenly over the available days, leading up to the deadline.
-Ensure all topics from the syllabus of each subject are covered. You can break down larger syllabus topics into smaller, manageable daily tasks.
+You will be given a list of subjects, their corresponding syllabi, and a specific deadline for each subject.
+Your goal is to distribute the topics for each subject evenly over the available days, leading up to that subject's deadline.
+Ensure all topics from the syllabus of each subject are covered within its deadline. You can break down larger syllabus topics into smaller, manageable daily tasks.
+
+The overall study plan should be consolidated into a single timetable. If multiple subjects are scheduled for the same day, create separate entries for them.
 
 Start the plan from the provided current date.
 Current Date: {{currentDate}}
-Deadline: {{deadline}}
 
-Here are the subjects and their syllabi:
+Here are the subjects, their syllabi, and their deadlines:
 {{#each subjects}}
 - Subject: {{name}}
   Syllabus: {{{syllabus}}}
+  Deadline: {{deadline}}
 {{/each}}
 
-Create a timetable that is realistic and helps the student make steady progress. Generate a plan for each day from the current date until the deadline.
+Create a timetable that is realistic and helps the student make steady progress. Generate a plan for each day required to cover all subjects by their respective deadlines.
 Structure your output as an array of timetable entries, where each entry represents a study session for a specific day and topic.
 `,
 });
@@ -73,6 +75,10 @@ const generateTimetableFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
+    if (output?.timetable) {
+      // Sort the timetable by date
+      output.timetable.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    }
     return output!;
   }
 );

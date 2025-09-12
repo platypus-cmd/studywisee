@@ -21,6 +21,7 @@ interface Subject {
     id: string;
     name: string;
     syllabus: string;
+    deadline?: Date;
 }
 
 type TimetableEntry = GenerateTimetableOutput['timetable'][0];
@@ -30,7 +31,6 @@ export default function AiTimetablePage() {
   const [newSubjectName, setNewSubjectName] = useState('');
   const [newSubjectSyllabus, setNewSubjectSyllabus] = useState('');
   
-  const [deadline, setDeadline] = useState<Date | undefined>();
   const [timetable, setTimetable] = useState<GenerateTimetableOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,6 +41,7 @@ export default function AiTimetablePage() {
         id: `temp-subj-${Date.now()}`,
         name: newSubjectName.trim(),
         syllabus: newSubjectSyllabus.trim(),
+        deadline: new Date(new Date().setDate(new Date().getDate() + 7)), // Default deadline 1 week from now
       };
       setSubjects(prev => [...prev, newSubject]);
       setNewSubjectName('');
@@ -48,17 +49,21 @@ export default function AiTimetablePage() {
     }
   };
 
-  const handleUpdateSubject = (id: string, field: 'name' | 'syllabus', value: string) => {
+  const handleUpdateSubject = (id: string, field: 'name' | 'syllabus' | 'deadline', value: string | Date | undefined) => {
     setSubjects(prev => prev.map(s => s.id === id ? { ...s, [field]: value } : s));
   };
 
   const handleDeleteSubject = (id: string) => {
     setSubjects(prev => prev.filter(s => s.id !== id));
   };
+  
+  const areAllDeadlinesSet = () => {
+    return subjects.every(s => !!s.deadline);
+  };
 
   const handleGenerate = async () => {
-    if (!deadline || subjects.length === 0) {
-      setError('Please add at least one subject and select a deadline.');
+    if (subjects.length === 0 || !areAllDeadlinesSet()) {
+      setError('Please add at least one subject and set a deadline for every subject.');
       return;
     }
     setIsLoading(true);
@@ -67,8 +72,11 @@ export default function AiTimetablePage() {
 
     try {
       const input = {
-        subjects: subjects.map(s => ({ name: s.name, syllabus: s.syllabus })),
-        deadline: deadline.toISOString(),
+        subjects: subjects.map(s => ({
+            name: s.name, 
+            syllabus: s.syllabus,
+            deadline: s.deadline!.toISOString()
+        })),
         currentDate: new Date().toISOString(),
       };
       const result = await generateTimetable(input);
@@ -108,7 +116,7 @@ export default function AiTimetablePage() {
                             <BrainCircuit className="h-8 w-8 text-primary" />
                             <div>
                                 <h2 className="text-lg font-bold">Create Your Study Plan</h2>
-                                <p className="text-muted-foreground text-sm">Add subjects, their syllabus, set a deadline, and let AI generate a personalized timetable.</p>
+                                <p className="text-muted-foreground text-sm">Add subjects, their syllabus, set a deadline for each, and let AI generate a personalized timetable.</p>
                             </div>
                         </div>
 
@@ -139,6 +147,29 @@ export default function AiTimetablePage() {
                                                 className="bg-transparent border-0 h-10"
                                              />
                                         </div>
+                                        <Popover>
+                                          <PopoverTrigger asChild>
+                                            <Button
+                                              variant={"outline"}
+                                              className={cn(
+                                                "w-full md:w-[240px] justify-start text-left font-normal",
+                                                !subject.deadline && "text-muted-foreground"
+                                              )}
+                                            >
+                                              <CalendarIcon className="mr-2 h-4 w-4" />
+                                              {subject.deadline ? format(subject.deadline, "PPP") : <span>Pick a deadline</span>}
+                                            </Button>
+                                          </PopoverTrigger>
+                                          <PopoverContent className="w-auto p-0">
+                                            <Calendar
+                                              mode="single"
+                                              selected={subject.deadline}
+                                              onSelect={(date) => handleUpdateSubject(subject.id, 'deadline', date)}
+                                              disabled={(date) => date < new Date(new Date().setDate(new Date().getDate() - 1))}
+                                              initialFocus
+                                            />
+                                          </PopoverContent>
+                                        </Popover>
                                         <Button variant="ghost" size="icon" className="text-red-500" onClick={() => handleDeleteSubject(subject.id)}>
                                             <Trash2 className="h-4 w-4" />
                                         </Button>
@@ -151,7 +182,7 @@ export default function AiTimetablePage() {
                                             id="new-subject-name"
                                             value={newSubjectName}
                                             onChange={(e) => setNewSubjectName(e.target.value)}
-                                            placeholder="Add subjects"
+                                            placeholder="Add a new subject"
                                             className="bg-input"
                                         />
                                     </div>
@@ -161,12 +192,12 @@ export default function AiTimetablePage() {
                                             id="new-subject-syllabus"
                                             value={newSubjectSyllabus}
                                             onChange={(e) => setNewSubjectSyllabus(e.target.value)}
-                                            placeholder="Syllabus"
+                                            placeholder="Syllabus for the new subject"
                                             className="bg-input"
                                         />
                                     </div>
                                     <Button onClick={handleAddSubject}>
-                                        <PlusCircle className="mr-2 h-4 w-4" /> Add
+                                        <PlusCircle className="mr-2 h-4 w-4" /> Add Subject
                                     </Button>
                                 </div>
                             </CardContent>
@@ -174,31 +205,7 @@ export default function AiTimetablePage() {
 
 
                         <div className="w-full flex flex-col md:flex-row items-center justify-center gap-4">
-                            <Popover>
-                              <PopoverTrigger asChild>
-                                <Button
-                                  variant={"outline"}
-                                  className={cn(
-                                    "w-full md:w-[280px] justify-start text-left font-normal",
-                                    !deadline && "text-muted-foreground"
-                                  )}
-                                >
-                                  <CalendarIcon className="mr-2 h-4 w-4" />
-                                  {deadline ? format(deadline, "PPP") : <span>Pick a deadline</span>}
-                                </Button>
-                              </PopoverTrigger>
-                              <PopoverContent className="w-auto p-0">
-                                <Calendar
-                                  mode="single"
-                                  selected={deadline}
-                                  onSelect={setDeadline}
-                                  disabled={(date) => date < new Date(new Date().setDate(new Date().getDate() - 1))}
-                                  initialFocus
-                                />
-                              </PopoverContent>
-                            </Popover>
-
-                            <Button onClick={handleGenerate} disabled={isLoading || !deadline || subjects.length === 0} className="w-full md:w-auto">
+                            <Button onClick={handleGenerate} disabled={isLoading || subjects.length === 0 || !areAllDeadlinesSet()} className="w-full md:w-auto">
                               {isLoading ? (
                                 <>
                                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
