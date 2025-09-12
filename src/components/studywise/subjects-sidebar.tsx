@@ -6,9 +6,9 @@ import { Button } from '@/components/ui/button';
 import {
   Sheet,
   SheetContent,
-  SheetClose,
   SheetHeader,
   SheetTitle,
+  SheetClose,
 } from '@/components/ui/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAppContext } from '@/context/app-context';
@@ -23,19 +23,26 @@ export default function SubjectsSidebar() {
   const pathname = usePathname();
   const [isSubjectsOpen, setIsSubjectsOpen] = useState(true);
 
-  const CloseWrapper = isMobile ? SheetClose : ({ children }: { children: React.ReactNode }) => <>{children}</>;
+  const CloseWrapper = ({ children }: { children: React.ReactNode }) => {
+      if (isMobile) {
+          return <SheetClose asChild>{children}</SheetClose>
+      }
+      return <>{children}</>
+  };
 
   const content = (
     <div className="h-full flex flex-col">
-       <SheetHeader className="p-4 border-b border-white/10 flex flex-row items-center justify-between">
-          <SheetTitle className="text-lg font-bold">Menu</SheetTitle>
-          {isMobile && (
-            <SheetClose asChild>
-              <Button variant="ghost" size="icon">
-                <X className="h-5 w-5" />
-              </Button>
-            </SheetClose>
-          )}
+       <SheetHeader className="p-4 border-b border-white/10">
+          <div className="flex items-center justify-between">
+            <SheetTitle className="text-lg font-bold">Menu</SheetTitle>
+            {isMobile && (
+              <SheetClose asChild>
+                <Button variant="ghost" size="icon">
+                  <X className="h-5 w-5" />
+                </Button>
+              </SheetClose>
+            )}
+          </div>
         </SheetHeader>
 
       <div className="flex-1 overflow-y-auto p-4">
