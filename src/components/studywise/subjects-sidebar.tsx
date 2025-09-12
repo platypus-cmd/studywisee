@@ -24,6 +24,7 @@ export default function SubjectsSidebar() {
   const isMobile = useIsMobile();
   const pathname = usePathname();
   const [isSubjectsOpen, setIsSubjectsOpen] = useState(true);
+  const [isTimetableOpen, setIsTimetableOpen] = useState(true);
 
   const CloseWrapper = ({ children }: { children: React.ReactNode }) => {
       if (isMobile) {
@@ -104,14 +105,22 @@ export default function SubjectsSidebar() {
         
         <Separator className="bg-white/10" />
 
-        <CloseWrapper>
-            <Link href="/ai-timetable" passHref>
-                <Button variant="ghost" className="w-full justify-start font-bold text-lg">
-                    <Wand2 className="mr-2" />
-                    AI Timetable
-                </Button>
-            </Link>
-        </CloseWrapper>
+        <Collapsible open={isTimetableOpen} onOpenChange={setIsTimetableOpen}>
+            <CollapsibleTrigger className="w-full flex items-center justify-between font-bold text-lg">
+                Time Table
+                <ChevronDown className={cn("h-5 w-5 transition-transform", isTimetableOpen && "rotate-180")} />
+            </CollapsibleTrigger>
+            <CollapsibleContent className="mt-2 space-y-2">
+                <CloseWrapper>
+                    <Link href="/ai-timetable" passHref>
+                        <Button variant="ghost" className="w-full justify-start">
+                            <Wand2 className="mr-2 h-4 w-4" />
+                            AI Timetable
+                        </Button>
+                    </Link>
+                </CloseWrapper>
+            </CollapsibleContent>
+        </Collapsible>
       </div>
 
     </div>
