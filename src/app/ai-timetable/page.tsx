@@ -23,6 +23,8 @@ interface Subject {
     syllabus: string;
 }
 
+type TimetableEntry = GenerateTimetableOutput['timetable'][0];
+
 export default function AiTimetablePage() {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [newSubjectName, setNewSubjectName] = useState('');
@@ -78,6 +80,15 @@ export default function AiTimetablePage() {
       setIsLoading(false);
     }
   };
+  
+  const handleTimetableChange = (index: number, field: keyof Omit<TimetableEntry, 'day' | 'date'>, value: string) => {
+    if (!timetable) return;
+    const newTimetable = [...timetable.timetable];
+    const updatedEntry = { ...newTimetable[index], [field]: value };
+    newTimetable[index] = updatedEntry;
+    setTimetable({ timetable: newTimetable });
+  };
+
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col items-center justify-center p-4 relative overflow-hidden">
@@ -221,6 +232,7 @@ export default function AiTimetablePage() {
                                             <TableHead className="w-[120px]">Date</TableHead>
                                             <TableHead>Subject</TableHead>
                                             <TableHead>Topic</TableHead>
+                                            <TableHead className="w-[100px]">Hours</TableHead>
                                             <TableHead>Notes</TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -228,9 +240,35 @@ export default function AiTimetablePage() {
                                         {timetable.timetable.map((entry, index) => (
                                             <TableRow key={index}>
                                                 <TableCell className="font-medium whitespace-nowrap">{format(new Date(entry.date), 'EEE, MMM d')}</TableCell>
-                                                <TableCell>{entry.subject}</TableCell>
-                                                <TableCell>{entry.topic}</TableCell>
-                                                <TableCell>{entry.notes}</TableCell>
+                                                <TableCell>
+                                                  <Input 
+                                                    value={entry.subject} 
+                                                    onChange={(e) => handleTimetableChange(index, 'subject', e.target.value)}
+                                                    className="bg-transparent border-0"
+                                                  />
+                                                </TableCell>
+                                                <TableCell>
+                                                  <Input 
+                                                    value={entry.topic} 
+                                                    onChange={(e) => handleTimetableChange(index, 'topic', e.target.value)}
+                                                    className="bg-transparent border-0"
+                                                  />
+                                                </TableCell>
+                                                <TableCell>
+                                                  <Input 
+                                                    value={entry.hours || ''} 
+                                                    onChange={(e) => handleTimetableChange(index, 'hours', e.target.value)}
+                                                    className="bg-transparent border-0"
+                                                    placeholder="e.g. 2"
+                                                  />
+                                                </TableCell>
+                                                <TableCell>
+                                                  <Input 
+                                                    value={entry.notes || ''} 
+                                                    onChange={(e) => handleTimetableChange(index, 'notes', e.target.value)}
+                                                    className="bg-transparent border-0"
+                                                  />
+                                                </TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
@@ -244,5 +282,3 @@ export default function AiTimetablePage() {
     </div>
   );
 }
-
-    

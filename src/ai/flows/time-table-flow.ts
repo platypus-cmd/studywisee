@@ -27,6 +27,7 @@ const TimetableEntrySchema = z.object({
   date: z.string().describe('The specific date for this study entry (e.g., "YYYY-MM-DD").'),
   subject: z.string().describe('The subject to study on this day.'),
   topic: z.string().describe('The specific topic or task to focus on.'),
+  hours: z.string().optional().describe('The suggested hours of study for this entry.'),
   notes: z.string().optional().describe('Additional notes or goals for the day.'),
 });
 
