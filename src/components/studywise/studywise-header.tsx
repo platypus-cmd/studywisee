@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Bell, BookOpenCheck, User, Menu } from 'lucide-react';
+import { Bell, User, Menu } from 'lucide-react';
 import NotificationPanel from './notification-panel';
 import type { Dispatch, SetStateAction } from 'react';
 import type { Notification } from '@/lib/data';
@@ -28,13 +28,6 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
         <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
             <Menu className="h-5 w-5" />
         </Button>
-
-        <div className="items-center gap-3 hidden md:flex">
-            <BookOpenCheck className="w-7 h-7 text-primary" />
-            <h1 className="text-xl font-bold text-foreground">StudyWise</h1>
-        </div>
-        
-        <Separator orientation="vertical" className="h-8 hidden md:block" />
         
         <div className="flex items-center gap-2">
             <span className="text-lg font-medium text-foreground">Welcome{userName ? `, ${userName}` : '!'}</span>

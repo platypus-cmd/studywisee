@@ -14,6 +14,7 @@ import { Input } from '@/components/ui/input';
 import { useAppContext } from '@/context/app-context';
 import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
 import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
+import AppHeader from '@/components/studywise/app-header';
 
 
 export default function Home() {
@@ -161,6 +162,8 @@ export default function Home() {
             </div>
           </div>
         </div>
+        
+        <AppHeader />
 
         {/* App Content */}
         <div className="flex flex-1 overflow-hidden">
