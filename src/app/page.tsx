@@ -5,9 +5,8 @@ import { type Todo, type CalendarEvent, type Notification, type Subject } from '
 import MainDashboard from '@/components/studywise/main-dashboard';
 import StudywiseHeader from '@/components/studywise/studywise-header';
 import { ArchitecturalBackground } from '@/components/studywise/architectural-background';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu, PlusCircle } from 'lucide-react';
+import { PlusCircle } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 import { Input } from '@/components/ui/input';
@@ -41,7 +40,22 @@ export default function Home() {
     // This will only run on the client, after initial hydration
     setIsClient(true);
     setSelectedDate(new Date());
-  }, []);
+
+    const upcomingEvents = events.filter(event => {
+      const now = new Date();
+      const eventDate = new Date(event.date);
+      const diffTime = eventDate.getTime() - now.getTime();
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      return diffDays > 0 && diffDays <= 7;
+    });
+
+    const newNotifications: Notification[] = [];
+    
+    const pendingTasks = todos.filter(todo => !todo.completed);
+
+    setNotifications(prev => [...newNotifications, ...prev.filter(n => n.type !== 'task' && n.type !== 'event')]);
+  }, [events, todos]);
+
 
   const handleAddTodoWithNotification = (todo: Omit<Todo, 'id' | 'completed'>) => {
     const newTodo = addTodo(todo);
