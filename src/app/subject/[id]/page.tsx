@@ -13,6 +13,7 @@ import { BrainCircuitIcon } from '@/components/icons';
 import Link from 'next/link';
 import TodoList from '@/components/studywise/todo-list';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
+import { Progress } from '@/components/ui/progress';
 
 export default function SubjectPage() {
   const { subjects, updateSubject, todos, addTodo, toggleTodo, deleteTodo } = useAppContext();
@@ -48,6 +49,10 @@ export default function SubjectPage() {
   };
 
   const subjectTodos = todos.filter(todo => todo.subjectId === id);
+  const completedTodos = subjectTodos.filter(todo => todo.completed).length;
+  const totalTodos = subjectTodos.length;
+  const completionPercentage = totalTodos > 0 ? (completedTodos / totalTodos) * 100 : 0;
+
 
   if (!subject) {
     return (
@@ -134,7 +139,14 @@ export default function SubjectPage() {
                                     <PlusCircle className="h-6 w-6" />
                                   </Button>
                                 </CardHeader>
-                                <CardContent className="p-0">
+                                <CardContent className="p-0 space-y-4">
+                                  <div className="space-y-2">
+                                      <div className="flex justify-between items-center text-sm text-muted-foreground">
+                                          <span>Progress</span>
+                                          <span>{Math.round(completionPercentage)}%</span>
+                                      </div>
+                                      <Progress value={completionPercentage} className="h-2" indicatorClassName="bg-primary" />
+                                  </div>
                                   <TodoList todos={subjectTodos} onTodoToggle={toggleTodo} onDeleteTodo={deleteTodo} />
                                 </CardContent>
                               </Card>
