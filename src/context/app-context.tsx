@@ -43,10 +43,10 @@ const getFromStorage = <T>(key: string, defaultValue: T): T => {
     const item = window.localStorage.getItem(key);
     if (item) {
         // Special handling for events to parse dates correctly
-        if (key === 'events') {
+        if (key === 'events' || key === 'subjects') {
             return JSON.parse(item, (key, value) => {
-                if (key === 'date') {
-                    return new Date(value);
+                if (key === 'date' || key === 'deadline') {
+                    return value ? new Date(value) : undefined;
                 }
                 return value;
             });

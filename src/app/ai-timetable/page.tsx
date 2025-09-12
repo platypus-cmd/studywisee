@@ -16,6 +16,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { useAppContext } from '@/context/app-context';
+import type { Subject as AppSubject } from '@/lib/data';
 
 interface Subject {
     id: string;
@@ -27,7 +29,15 @@ interface Subject {
 type TimetableEntry = GenerateTimetableOutput['timetable'][0];
 
 export default function AiTimetablePage() {
-  const [subjects, setSubjects] = useState<Subject[]>([]);
+  const { subjects: appSubjects, addSubject: addAppSubject, updateSubject: updateAppSubject } = useAppContext();
+  
+  const [subjects, setSubjects] = useState<Subject[]>(appSubjects.map(s => ({
+      id: s.id,
+      name: s.name,
+      syllabus: s.syllabus,
+      deadline: s.deadline ? new Date(s.deadline) : undefined
+  })));
+  
   const [newSubjectName, setNewSubjectName] = useState('');
   const [newSubjectSyllabus, setNewSubjectSyllabus] = useState('');
   
@@ -37,13 +47,20 @@ export default function AiTimetablePage() {
 
   const handleAddSubject = () => {
     if (newSubjectName.trim() && newSubjectSyllabus.trim()) {
+      const newAppSubject = addAppSubject({
+        name: newSubjectName.trim(),
+        syllabus: newSubjectSyllabus.trim(),
+      });
+      
       const newSubject: Subject = {
-        id: `temp-subj-${Date.now()}`,
+        id: newAppSubject.id,
         name: newSubjectName.trim(),
         syllabus: newSubjectSyllabus.trim(),
         deadline: new Date(new Date().setDate(new Date().getDate() + 7)), // Default deadline 1 week from now
       };
+      
       setSubjects(prev => [...prev, newSubject]);
+      updateAppSubject(newSubject.id, { deadline: newSubject.deadline?.toISOString() });
       setNewSubjectName('');
       setNewSubjectSyllabus('');
     }
@@ -51,6 +68,12 @@ export default function AiTimetablePage() {
 
   const handleUpdateSubject = (id: string, field: 'name' | 'syllabus' | 'deadline', value: string | Date | undefined) => {
     setSubjects(prev => prev.map(s => s.id === id ? { ...s, [field]: value } : s));
+    
+    if (field === 'deadline' && value instanceof Date) {
+        updateAppSubject(id, { deadline: value.toISOString() });
+    } else if (field !== 'deadline') {
+        updateAppSubject(id, { [field]: value });
+    }
   };
 
   const handleDeleteSubject = (id: string) => {

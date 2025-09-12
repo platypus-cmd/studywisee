@@ -51,7 +51,7 @@ export default function Home() {
       return diffDays > 0 && diffDays <= 7;
     });
 
-    const newNotifications: Notification[] = upcomingEvents.map(event => ({
+    let newNotifications: Notification[] = upcomingEvents.map(event => ({
       id: `notif-event-${event.id}`,
       message: `Upcoming event: "${event.title}" is in ${Math.ceil((new Date(event.date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))} days.`,
       time: new Date(event.date).toLocaleDateString(),
@@ -69,9 +69,28 @@ export default function Home() {
             read: false,
         })
     }
+    
+    const upcomingDeadlines = subjects.filter(subject => {
+        if (!subject.deadline) return false;
+        const now = new Date();
+        const deadlineDate = new Date(subject.deadline);
+        const diffTime = deadlineDate.getTime() - now.getTime();
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        return diffDays > 0 && diffDays <= 7;
+    });
 
-    setNotifications(prev => [...newNotifications, ...prev.filter(n => n.type !== 'task' && n.type !== 'event')]);
-  }, [events, todos]);
+    const deadlineNotifications: Notification[] = upcomingDeadlines.map(subject => ({
+        id: `notif-deadline-${subject.id}`,
+        message: `Deadline for "${subject.name}" is in ${Math.ceil((new Date(subject.deadline!).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))} days.`,
+        time: new Date(subject.deadline!).toLocaleDateString(),
+        type: 'deadline',
+        read: false,
+    }));
+
+    newNotifications = [...newNotifications, ...deadlineNotifications];
+
+    setNotifications(prev => [...newNotifications, ...prev.filter(n => !newNotifications.some(nn => nn.id === n.id))]);
+  }, [events, todos, subjects]);
 
 
   const handleAddTodoWithNotification = (todo: Omit<Todo, 'id' | 'completed'>) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { BellRing, Check, Clock } from 'lucide-react';
+import { BellRing, Check, Clock, CalendarClock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { type Notification } from '@/lib/data';
@@ -45,8 +45,10 @@ export default function NotificationPanel({ notifications, setNotifications }: N
               <div className="mt-1">
                 {notification.type === 'event' ? (
                     <BellRing className="h-5 w-5 text-accent" />
-                ) : (
+                ) : notification.type === 'task' ? (
                     <Clock className="h-5 w-5 text-orange-400" />
+                ) : (
+                    <CalendarClock className="h-5 w-5 text-red-500" />
                 )}
               </div>
               <div className="flex-1">

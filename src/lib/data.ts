@@ -6,6 +6,7 @@ export type Subject = {
   color: string;
   quizzes?: string;
   pyqs?: string;
+  deadline?: string;
 };
 
 export type Todo = {
@@ -26,7 +27,7 @@ export type Notification = {
     id: string;
     message: string;
     time: string;
-    type: 'event' | 'task';
+    type: 'event' | 'task' | 'deadline';
     read: boolean;
 }
 
