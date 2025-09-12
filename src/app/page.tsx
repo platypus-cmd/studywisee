@@ -153,23 +153,34 @@ export default function Home() {
       <div className="w-full h-full md:h-[90vh] md:min-h-[700px] z-10 bg-card/50 backdrop-blur-2xl border border-white/10 rounded-none md:rounded-xl shadow-2xl shadow-primary/10 flex flex-col">
         {/* Browser Chrome */}
         <div className="flex-shrink-0 px-4 py-3 border-b border-white/10 hidden md:flex items-center justify-between">
-          <div className="flex-1 flex items-center justify-center gap-2">
-            <span className="text-lg font-medium text-foreground">Welcome!</span>
+          <div className="flex items-center gap-2">
+            <div className="flex gap-1.5">
+              <div className="w-3 h-3 rounded-full bg-red-500"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div className="w-3 h-3 rounded-full bg-green-500"></div>
+            </div>
+          </div>
+          <div className="flex-1 flex items-center justify-center">
             <Input
               type="text"
               placeholder="Enter your name"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
-              className="w-48 bg-input border-0 focus:ring-2 focus:ring-primary"
+              className="w-48 bg-input border-0 text-center focus:ring-2 focus:ring-primary"
             />
           </div>
+          <div className="w-16"></div>
         </div>
 
         {/* App Content */}
         <div className="flex flex-1 overflow-hidden">
           <SubjectsSidebar />
           <div className="flex-1 flex flex-col overflow-hidden">
-            <StudywiseHeader notifications={notifications} setNotifications={setNotifications} />
+            <StudywiseHeader 
+              notifications={notifications} 
+              setNotifications={setNotifications} 
+              userName={userName}
+            />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 <MainDashboard 
                   todos={generalTodos} 

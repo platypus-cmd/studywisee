@@ -13,9 +13,10 @@ import { useAppContext } from '@/context/app-context';
 interface StudywiseHeaderProps {
   notifications: Notification[];
   setNotifications: Dispatch<SetStateAction<Notification[]>>;
+  userName: string;
 }
 
-export default function StudywiseHeader({ notifications, setNotifications }: StudywiseHeaderProps) {
+export default function StudywiseHeader({ notifications, setNotifications, userName }: StudywiseHeaderProps) {
     const { toggleSidebar } = useAppContext();
   return (
     <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-card/20">
@@ -25,6 +26,9 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
         </Button>
         <BookOpenCheck className="w-7 h-7 text-primary" />
         <h1 className="text-xl font-bold text-foreground">StudyWise</h1>
+      </div>
+      <div className="hidden md:flex items-center gap-2">
+        <span className="text-lg font-medium text-foreground">Welcome{userName ? `, ${userName}` : '!'}</span>
       </div>
       <div className="flex items-center gap-4">
         <Popover>
