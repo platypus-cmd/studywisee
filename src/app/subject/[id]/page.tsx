@@ -78,16 +78,16 @@ export default function SubjectPage() {
                                 onChange={(e) => setName(e.target.value)}
                                 onBlur={() => handleUpdate('name', name)}
                                 placeholder="Subject Name"
-                                className="text-4xl font-bold text-primary bg-transparent border-none focus:ring-0 focus:border-b-2 focus:border-primary p-0 h-auto"
+                                className="text-2xl md:text-4xl font-bold text-primary bg-transparent border-none focus:ring-0 focus:border-b-2 focus:border-primary p-0 h-auto"
                             />
-                            <CardDescription className="text-lg mt-2">Manage your study materials for this subject.</CardDescription>
+                            <CardDescription className="text-md md:text-lg mt-2">Manage your study materials for this subject.</CardDescription>
                         </div>
                     </div>
                 </CardHeader>
                 <CardContent className="mt-6">
                     <div className="space-y-8 max-w-2xl">
                         <div className="space-y-2">
-                            <h3 className="text-2xl font-semibold flex items-center gap-3"><BookOpen className="text-accent" /> Syllabus</h3>
+                            <h3 className="text-xl md:text-2xl font-semibold flex items-center gap-3"><BookOpen className="text-accent" /> Syllabus</h3>
                             <Textarea
                                 value={syllabus}
                                 onChange={(e) => setSyllabus(e.target.value)}
@@ -97,7 +97,7 @@ export default function SubjectPage() {
                             />
                         </div>
                         <div className="space-y-2">
-                            <h3 className="text-2xl font-semibold flex items-center gap-3"><HelpCircle className="text-accent" /> Quizzes</h3>
+                            <h3 className="text-xl md:text-2xl font-semibold flex items-center gap-3"><HelpCircle className="text-accent" /> Quizzes</h3>
                             <Textarea
                                 value={quizzes}
                                 onChange={(e) => setQuizzes(e.target.value)}
@@ -107,7 +107,7 @@ export default function SubjectPage() {
                             />
                         </div>
                         <div className="space-y-2">
-                            <h3 className="text-2xl font-semibold flex items-center gap-3"><FileText className="text-accent" /> Past Year Questions (PYQs)</h3>
+                            <h3 className="text-xl md:text-2xl font-semibold flex items-center gap-3"><FileText className="text-accent" /> Past Year Questions (PYQs)</h3>
                             <Textarea
                                 value={pyqs}
                                 onChange={(e) => setPyqs(e.target.value)}
@@ -124,3 +124,5 @@ export default function SubjectPage() {
     </div>
   );
 }
+
+    

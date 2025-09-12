@@ -214,7 +214,7 @@ export default function AiTimetablePage() {
                     {timetable && timetable.timetable.length > 0 && (
                         <div className="mt-10">
                             <h2 className="text-2xl font-bold text-center mb-6">Your Personalized Timetable</h2>
-                            <div className="border border-white/10 rounded-lg overflow-hidden">
+                            <div className="border border-white/10 rounded-lg overflow-x-auto">
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
@@ -227,7 +227,7 @@ export default function AiTimetablePage() {
                                     <TableBody>
                                         {timetable.timetable.map((entry, index) => (
                                             <TableRow key={index}>
-                                                <TableCell className="font-medium">{format(new Date(entry.date), 'EEE, MMM d')}</TableCell>
+                                                <TableCell className="font-medium whitespace-nowrap">{format(new Date(entry.date), 'EEE, MMM d')}</TableCell>
                                                 <TableCell>{entry.subject}</TableCell>
                                                 <TableCell>{entry.topic}</TableCell>
                                                 <TableCell>{entry.notes}</TableCell>
@@ -244,3 +244,5 @@ export default function AiTimetablePage() {
     </div>
   );
 }
+
+    

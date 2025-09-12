@@ -25,7 +25,7 @@ interface MainDashboardProps {
 
 export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick, onDeleteEvent, completionPercentage }: MainDashboardProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div className="space-y-8">
         <Card className="bg-transparent border-none shadow-none">
           <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
@@ -69,3 +69,5 @@ export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAdd
     </div>
   );
 }
+
+    
