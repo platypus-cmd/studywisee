@@ -1,6 +1,6 @@
 'use client';
 
-import { Book, PlusCircle, Trash2, Wand2, ChevronDown } from 'lucide-react';
+import { Book, PlusCircle, Trash2, Wand2, ChevronDown, X } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -27,6 +27,13 @@ export default function SubjectsSidebar() {
     <div className="h-full flex flex-col">
        <div className="p-4 border-b border-white/10 flex items-center justify-between">
           <h2 className="text-lg font-bold">Menu</h2>
+          {isMobile && (
+            <SheetClose asChild>
+              <Button variant="ghost" size="icon">
+                <X className="h-5 w-5" />
+              </Button>
+            </SheetClose>
+          )}
         </div>
 
       <div className="flex-1 overflow-y-auto p-4">
