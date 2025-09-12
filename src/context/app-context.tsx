@@ -10,6 +10,7 @@ import {
   initialEvents,
   subjectColors
 } from '@/lib/data';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface AppContextType {
   subjects: Subject[];
@@ -23,6 +24,12 @@ interface AppContextType {
   events: CalendarEvent[];
   addEvent: (event: Omit<CalendarEvent, 'id'>) => CalendarEvent;
   deleteEvent: (eventId: string) => void;
+  isSidebarOpen: boolean;
+  setSidebarOpen: (open: boolean) => void;
+  toggleSidebar: () => void;
+  isAddSubjectDialogOpen: boolean;
+  setAddSubjectDialogOpen: (open: boolean) => void;
+  onAddSubjectClick: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -57,6 +64,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [subjects, setSubjects] = useState<Subject[]>(() => getFromStorage('subjects', initialSubjects));
   const [todos, setTodos] = useState<Todo[]>(() => getFromStorage('todos', initialTodos));
   const [events, setEvents] = useState<CalendarEvent[]>(() => getFromStorage('events', initialEvents));
+  const [isAddSubjectDialogOpen, setAddSubjectDialogOpen] = useState(false);
+  const isMobile = useIsMobile();
+  const [isSidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMobile) {
+      setSidebarOpen(false);
+    }
+  }, [isMobile]);
 
   useEffect(() => {
     try {
@@ -141,6 +157,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setEvents(prevEvents => prevEvents.filter(event => event.id !== eventId));
   }, []);
 
+  const toggleSidebar = useCallback(() => {
+    setSidebarOpen(prev => !prev);
+  }, []);
+
+  const onAddSubjectClick = useCallback(() => {
+    setAddSubjectDialogOpen(true);
+    if(isMobile) setSidebarOpen(false);
+  }, [isMobile]);
 
   const value = {
     subjects,
@@ -154,6 +178,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     events,
     addEvent,
     deleteEvent,
+    isSidebarOpen,
+    setSidebarOpen,
+    toggleSidebar,
+    isAddSubjectDialogOpen,
+    setAddSubjectDialogOpen,
+    onAddSubjectClick,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

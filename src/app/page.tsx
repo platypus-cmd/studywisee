@@ -12,6 +12,7 @@ import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 import { Input } from '@/components/ui/input';
 import { useAppContext } from '@/context/app-context';
 import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
+import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 
 
 export default function Home() {
@@ -26,12 +27,13 @@ export default function Home() {
     events,
     addEvent,
     deleteEvent,
+    isAddSubjectDialogOpen,
+    setAddSubjectDialogOpen,
   } = useAppContext();
   
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [isAddEventDialogOpen, setIsAddEventDialogOpen] = useState(false);
   const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
-  const [isAddSubjectDialogOpen, setIsAddSubjectDialogOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [userName, setUserName] = useState('');
   const [isClient, setIsClient] = useState(false);
@@ -49,9 +51,24 @@ export default function Home() {
       return diffDays > 0 && diffDays <= 7;
     });
 
-    const newNotifications: Notification[] = [];
+    const newNotifications: Notification[] = upcomingEvents.map(event => ({
+      id: `notif-event-${event.id}`,
+      message: `Upcoming event: "${event.title}" is in ${Math.ceil((new Date(event.date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))} days.`,
+      time: new Date(event.date).toLocaleDateString(),
+      type: 'event',
+      read: false,
+    }));
     
     const pendingTasks = todos.filter(todo => !todo.completed);
+    if(pendingTasks.length > 0){
+        newNotifications.push({
+            id: 'notif-pending-tasks',
+            message: `You have ${pendingTasks.length} pending tasks.`,
+            time: 'Just now',
+            type: 'task',
+            read: false,
+        })
+    }
 
     setNotifications(prev => [...newNotifications, ...prev.filter(n => n.type !== 'task' && n.type !== 'event')]);
   }, [events, todos]);
@@ -112,11 +129,11 @@ export default function Home() {
   const completionPercentage = totalTodos > 0 ? (completedTodos / totalTodos) * 100 : 0;
 
   return (
-    <div className="min-h-screen w-full bg-background flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen w-full bg-background flex flex-col items-center justify-center p-0 md:p-4 relative overflow-hidden">
       <ArchitecturalBackground />
-      <div className="w-full max-w-screen-2xl h-full md:h-[90vh] md:min-h-[700px] z-10 bg-card/50 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl shadow-primary/10 flex flex-col">
+      <div className="w-full h-full md:h-[90vh] md:min-h-[700px] z-10 bg-card/50 backdrop-blur-2xl border border-white/10 rounded-none md:rounded-xl shadow-2xl shadow-primary/10 flex flex-col">
         {/* Browser Chrome */}
-        <div className="flex-shrink-0 px-4 py-3 border-b border-white/10 flex items-center justify-between">
+        <div className="flex-shrink-0 px-4 py-3 border-b border-white/10 hidden md:flex items-center justify-between">
           <div className="flex-1 flex items-center justify-center gap-2">
             <span className="text-lg font-medium text-foreground">Welcome!</span>
             <Input
@@ -131,15 +148,10 @@ export default function Home() {
 
         {/* App Content */}
         <div className="flex flex-1 overflow-hidden">
+          <SubjectsSidebar />
           <div className="flex-1 flex flex-col overflow-hidden">
             <StudywiseHeader notifications={notifications} setNotifications={setNotifications} />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-                <div className="mb-4 flex justify-end">
-                    <Button onClick={() => setIsAddSubjectDialogOpen(true)}>
-                        <PlusCircle className="mr-2 h-4 w-4" />
-                        Add Subject
-                    </Button>
-                </div>
                 <MainDashboard 
                   todos={generalTodos} 
                   onTodoToggle={toggleTodo}
@@ -171,7 +183,7 @@ export default function Home() {
       />
        <AddSubjectDialog
         isOpen={isAddSubjectDialogOpen}
-        setIsOpen={setIsAddSubjectDialogOpen}
+        setIsOpen={setAddSubjectDialogOpen}
         onAddSubject={handleAddSubjectWithNotification}
       />
     </div>
