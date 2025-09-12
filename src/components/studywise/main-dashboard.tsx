@@ -24,11 +24,6 @@ interface MainDashboardProps {
 }
 
 export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAddTodoClick, events, onDateSelect, selectedDate, selectedDateEvents, onAddEventClick, onDeleteEvent, completionPercentage }: MainDashboardProps) {
-  const generalTodos = todos.filter(todo => todo.subjectId === 'general');
-  const completedGeneralTodos = generalTodos.filter(todo => todo.completed).length;
-  const totalGeneralTodos = generalTodos.length;
-  const generalCompletionPercentage = totalGeneralTodos > 0 ? (completedGeneralTodos / totalGeneralTodos) * 100 : 0;
-
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div className="space-y-8">
@@ -46,11 +41,11 @@ export default function MainDashboard({ todos, onTodoToggle, onDeleteTodo, onAdd
             <div className="space-y-2">
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                     <span>Progress</span>
-                    <span>{Math.round(generalCompletionPercentage)}%</span>
+                    <span>{Math.round(completionPercentage)}%</span>
                 </div>
-                <Progress value={generalCompletionPercentage} className="h-2" indicatorClassName="bg-primary" />
+                <Progress value={completionPercentage} className="h-2" indicatorClassName="bg-primary" />
             </div>
-            <TodoList todos={generalTodos} onTodoToggle={onTodoToggle} onDeleteTodo={onDeleteTodo} />
+            <TodoList todos={todos} onTodoToggle={onTodoToggle} onDeleteTodo={onDeleteTodo} />
           </CardContent>
         </Card>
       </div>

@@ -12,7 +12,6 @@ import { type Subject } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Menu, PlusCircle, Trash2, Wand2 } from 'lucide-react';
 import Link from 'next/link';
-import { Progress } from '../ui/progress';
 
 interface SubjectsSidebarProps {
   subjects: Subject[];
@@ -59,9 +58,6 @@ export default function SubjectsSidebar({ subjects, onAddSubject, onDeleteSubjec
                           >
                           <Trash2 className="h-4 w-4" />
                       </Button>
-                    </div>
-                    <div className="px-2 mt-1">
-                      <Progress value={subject.progress} className="h-1" indicatorClassName={subject.color} />
                     </div>
                   </div>
                 ))}

@@ -11,12 +11,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ArrowLeft, BookOpen, BrainCircuit, FileText, HelpCircle, ListTodo, PlusCircle } from 'lucide-react';
 import { BrainCircuitIcon } from '@/components/icons';
 import Link from 'next/link';
-import { Progress } from '@/components/ui/progress';
-import TodoList from '@/components/studywise/todo-list';
-import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 
 export default function SubjectPage() {
-  const { subjects, updateSubject, todos, addTodo, toggleTodo, deleteTodo } = useAppContext();
+  const { subjects, updateSubject } = useAppContext();
   const router = useRouter();
   const params = useParams();
   const id = params.id as string;
@@ -26,12 +23,6 @@ export default function SubjectPage() {
   const [syllabus, setSyllabus] = useState('');
   const [quizzes, setQuizzes] = useState('');
   const [pyqs, setPyqs] = useState('');
-  const [isAddTodoDialogOpen, setIsAddTodoDialogOpen] = useState(false);
-
-  const subjectTodos = todos.filter(todo => todo.subjectId === id);
-  const completedTodos = subjectTodos.filter(todo => todo.completed).length;
-  const totalTodos = subjectTodos.length;
-  const completionPercentage = totalTodos > 0 ? (completedTodos / totalTodos) * 100 : 0;
 
   useEffect(() => {
     const foundSubject = subjects.find(s => s.id === id);
@@ -46,20 +37,11 @@ export default function SubjectPage() {
     }
   }, [id, subjects]);
 
-  useEffect(() => {
-    if(subject) {
-      updateSubject(id, { progress: completionPercentage });
-    }
-  }, [completionPercentage, id, subject, updateSubject]);
 
   const handleUpdate = (field: 'name' | 'syllabus' | 'quizzes' | 'pyqs', value: string) => {
     if (subject) {
       updateSubject(subject.id, { [field]: value });
     }
-  };
-
-  const handleAddTodo = (todo: Omit<Todo, 'id' | 'completed'>) => {
-    addTodo(todo);
   };
 
 
@@ -102,8 +84,8 @@ export default function SubjectPage() {
                         </div>
                     </div>
                 </CardHeader>
-                <CardContent className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-8">
+                <CardContent className="mt-6">
+                    <div className="space-y-8 max-w-2xl">
                         <div className="space-y-2">
                             <h3 className="text-2xl font-semibold flex items-center gap-3"><BookOpen className="text-accent" /> Syllabus</h3>
                             <Textarea
@@ -135,39 +117,10 @@ export default function SubjectPage() {
                             />
                         </div>
                     </div>
-                    <div className="space-y-8">
-                        <Card className="bg-transparent border-none shadow-none">
-                            <CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
-                                <CardTitle className="flex items-center gap-3 text-2xl font-bold">
-                                <ListTodo className="text-primary" />
-                                To-Do List
-                                </CardTitle>
-                                <Button variant="ghost" size="icon" onClick={() => setIsAddTodoDialogOpen(true)} className="text-muted-foreground hover:text-primary">
-                                <PlusCircle className="h-6 w-6" />
-                                </Button>
-                            </CardHeader>
-                            <CardContent className="p-0 space-y-4">
-                                <div className="space-y-2">
-                                    <div className="flex justify-between items-center text-sm text-muted-foreground">
-                                        <span>Progress</span>
-                                        <span>{Math.round(completionPercentage)}%</span>
-                                    </div>
-                                    <Progress value={completionPercentage} className="h-2" indicatorClassName="bg-primary" />
-                                </div>
-                                <TodoList todos={subjectTodos} onTodoToggle={toggleTodo} onDeleteTodo={deleteTodo} />
-                            </CardContent>
-                        </Card>
-                    </div>
                 </CardContent>
                 </Card>
             </main>
         </div>
-        <AddTodoDialog
-            isOpen={isAddTodoDialogOpen}
-            setIsOpen={setIsAddTodoDialogOpen}
-            onAddTodo={handleAddTodo}
-            subjectId={id}
-        />
     </div>
   );
 }
