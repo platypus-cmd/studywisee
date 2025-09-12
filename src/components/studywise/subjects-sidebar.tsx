@@ -8,7 +8,6 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetClose,
 } from '@/components/ui/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAppContext } from '@/context/app-context';
@@ -16,6 +15,8 @@ import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
+import { SheetClose } from '../ui/sheet';
+import { Separator } from '../ui/separator';
 
 export default function SubjectsSidebar() {
   const { subjects, deleteSubject, onAddSubjectClick, isSidebarOpen, setSidebarOpen } = useAppContext();
@@ -88,6 +89,8 @@ export default function SubjectsSidebar() {
             </CollapsibleContent>
         </Collapsible>
         
+        <Separator className="bg-white/10" />
+
         <CloseWrapper>
             <Link href="/ai-timetable" passHref>
                 <Button variant="ghost" className="w-full justify-start font-bold text-lg">
