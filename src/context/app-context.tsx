@@ -27,10 +27,60 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+// Helper function to get data from localStorage
+const getFromStorage = <T>(key: string, defaultValue: T): T => {
+  if (typeof window === 'undefined') {
+    return defaultValue;
+  }
+  try {
+    const item = window.localStorage.getItem(key);
+    if (item) {
+        // Special handling for events to parse dates correctly
+        if (key === 'events') {
+            return JSON.parse(item, (key, value) => {
+                if (key === 'date') {
+                    return new Date(value);
+                }
+                return value;
+            });
+        }
+        return JSON.parse(item);
+    }
+    return defaultValue;
+  } catch (error) {
+    console.warn(`Error reading localStorage key “${key}”:`, error);
+    return defaultValue;
+  }
+};
+
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
-  const [todos, setTodos] = useState<Todo[]>(initialTodos);
-  const [events, setEvents] = useState<CalendarEvent[]>(initialEvents);
+  const [subjects, setSubjects] = useState<Subject[]>(() => getFromStorage('subjects', initialSubjects));
+  const [todos, setTodos] = useState<Todo[]>(() => getFromStorage('todos', initialTodos));
+  const [events, setEvents] = useState<CalendarEvent[]>(() => getFromStorage('events', initialEvents));
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('subjects', JSON.stringify(subjects));
+    } catch (error) {
+      console.warn('Error saving subjects to localStorage:', error);
+    }
+  }, [subjects]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('todos', JSON.stringify(todos));
+    } catch (error) {
+      console.warn('Error saving todos to localStorage:', error);
+    }
+  }, [todos]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('events', JSON.stringify(events));
+    } catch (error) {
+      console.warn('Error saving events to localStorage:', error);
+    }
+  }, [events]);
 
   const addSubject = useCallback((subject: Omit<Subject, 'id' | 'progress' | 'color'>) => {
     const newSubject: Subject = {
