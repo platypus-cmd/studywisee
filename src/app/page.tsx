@@ -7,12 +7,11 @@ import StudywiseHeader from '@/components/studywise/studywise-header';
 import { ArchitecturalBackground } from '@/components/studywise/architectural-background';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
+import { Menu, PlusCircle } from 'lucide-react';
 import { AddEventDialog } from '@/components/studywise/add-event-dialog';
 import { AddTodoDialog } from '@/components/studywise/add-todo-dialog';
 import { Input } from '@/components/ui/input';
 import { useAppContext } from '@/context/app-context';
-import SubjectsSidebar from '@/components/studywise/subjects-sidebar';
 import { AddSubjectDialog } from '@/components/studywise/add-subject-dialog';
 
 
@@ -104,22 +103,6 @@ export default function Home() {
       <div className="w-full max-w-screen-2xl h-full md:h-[90vh] md:min-h-[700px] z-10 bg-card/50 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl shadow-primary/10 flex flex-col">
         {/* Browser Chrome */}
         <div className="flex-shrink-0 px-4 py-3 border-b border-white/10 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
-                  <Menu className="h-5 w-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="p-0 w-72 bg-card/80 backdrop-blur-2xl border-r-0 h-full md:h-[calc(90vh-1px)] md:top-[calc(5vh+1px)] md:rounded-l-xl">
-                 <SubjectsSidebar 
-                    subjects={subjects}
-                    onAddSubject={() => setIsAddSubjectDialogOpen(true)}
-                    onDeleteSubject={deleteSubject}
-                 />
-              </SheetContent>
-            </Sheet>
-          </div>
           <div className="flex-1 flex items-center justify-center gap-2">
             <span className="text-lg font-medium text-foreground">Welcome!</span>
             <Input
@@ -130,21 +113,19 @@ export default function Home() {
               className="w-48 bg-input border-0 focus:ring-2 focus:ring-primary"
             />
           </div>
-          <div className="w-10"></div> {/* Placeholder to balance the header */}
         </div>
 
         {/* App Content */}
         <div className="flex flex-1 overflow-hidden">
-           <div className="hidden md:block md:w-72">
-             <SubjectsSidebar 
-                subjects={subjects}
-                onAddSubject={() => setIsAddSubjectDialogOpen(true)}
-                onDeleteSubject={deleteSubject}
-             />
-           </div>
           <div className="flex-1 flex flex-col overflow-hidden">
             <StudywiseHeader notifications={notifications} setNotifications={setNotifications} />
             <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+                <div className="mb-4 flex justify-end">
+                    <Button onClick={() => setIsAddSubjectDialogOpen(true)}>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Add Subject
+                    </Button>
+                </div>
                 <MainDashboard 
                   todos={generalTodos} 
                   onTodoToggle={toggleTodo}

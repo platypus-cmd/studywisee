@@ -3,10 +3,11 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Bell, BookOpenCheck, User } from 'lucide-react';
+import { Bell, BookOpenCheck, User, Wand2 } from 'lucide-react';
 import NotificationPanel from './notification-panel';
 import type { Dispatch, SetStateAction } from 'react';
 import type { Notification } from '@/lib/data';
+import Link from 'next/link';
 
 interface StudywiseHeaderProps {
   notifications: Notification[];
@@ -21,6 +22,12 @@ export default function StudywiseHeader({ notifications, setNotifications }: Stu
         <h1 className="text-xl font-bold text-foreground">StudyWise</h1>
       </div>
       <div className="flex items-center gap-4">
+        <Button variant="ghost" asChild>
+            <Link href="/ai-timetable">
+                <Wand2 className="mr-2" />
+                AI Timetable
+            </Link>
+        </Button>
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground hover:bg-white/10 rounded-full">
