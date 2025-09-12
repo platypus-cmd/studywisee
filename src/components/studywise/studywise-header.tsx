@@ -19,7 +19,7 @@ export default function StudywiseHeader() {
                 placeholder="Enter name"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
-                className="w-48 bg-transparent border-0 text-2xl font-bold p-0 h-auto focus:ring-0 text-primary"
+                className="w-48 bg-transparent border-0 text-xl font-bold p-0 h-auto focus:ring-0 text-primary"
             />
         </div>
     </header>
