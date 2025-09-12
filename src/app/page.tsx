@@ -189,6 +189,9 @@ export default function Home() {
           </div>
         </div>
       </div>
+      <footer className="z-10 py-4 text-center text-sm text-muted-foreground">
+        Made by Sameer Saini
+      </footer>
       <AddEventDialog
         isOpen={isAddEventDialogOpen}
         setIsOpen={setIsAddEventDialogOpen}
