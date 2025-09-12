@@ -47,29 +47,31 @@ export default function SubjectsSidebar() {
             <CollapsibleContent className="mt-2 space-y-2">
                 <nav className="space-y-2">
                 {subjects.map(subject => (
-                    <CloseWrapper key={subject.id}>
-                    <Link href={`/subject/${subject.id}`} passHref>
-                        <Button
-                        variant={pathname === `/subject/${subject.id}` ? "secondary" : "ghost"}
-                        className="w-full justify-start gap-3 group"
-                        >
-                        <div className={cn("w-3 h-3 rounded-full", subject.color)} />
-                        <span className="flex-1 truncate">{subject.name}</span>
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7 text-muted-foreground opacity-0 group-hover:opacity-100"
-                            onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            deleteSubject(subject.id);
-                            }}
-                        >
-                            <Trash2 className="h-4 w-4" />
-                        </Button>
-                        </Button>
-                    </Link>
+                  <div key={subject.id} className="flex items-center group">
+                    <CloseWrapper>
+                      <Link href={`/subject/${subject.id}`} passHref className='flex-1'>
+                          <Button
+                          variant={pathname === `/subject/${subject.id}` ? "secondary" : "ghost"}
+                          className="w-full justify-start gap-3"
+                          >
+                          <div className={cn("w-3 h-3 rounded-full", subject.color)} />
+                          <span className="flex-1 truncate text-left">{subject.name}</span>
+                          </Button>
+                      </Link>
                     </CloseWrapper>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7 text-muted-foreground opacity-0 group-hover:opacity-100"
+                        onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        deleteSubject(subject.id);
+                        }}
+                    >
+                        <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                 ))}
                 </nav>
                 <Button variant="outline" className="w-full" onClick={onAddSubjectClick}>
